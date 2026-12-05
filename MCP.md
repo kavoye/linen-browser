@@ -140,14 +140,20 @@ already set for the assistant.
   blocks clicks, typing and navigation on it.
 - **Which tabs.** A client works in the active tab and in the tabs it opens,
   like the assistant does in a conversation. When you switch to another tab, the
-  next call works there. Private windows are never available.
-- **Sensitive actions.** Linen masks password and payment fields and refuses to
-  fill them. Purchases, posts and other consequential actions use Linen's
-  confirmation prompt, which names the client. An approval saved during a
-  connection lasts only for that connection.
-- **Addresses.** After a client reads a page, it opens only addresses from
-  search results or page links, as the assistant does. A client cannot build an
-  address from page content and open it.
+  next call works there, and the result says that the tab changed. To read
+  another tab in the same window, the client names it in `readPage` or
+  `switchTab`. Linen then asks you to share that tab. A shared tab stays
+  readable until the task ends. Private windows are never available.
+- **Sensitive actions.** Linen masks password, payment and identity number
+  fields and refuses to fill them. Linen also hides identity numbers and card
+  numbers in page text. Purchases, posts and other consequential actions use
+  Linen's confirmation prompt, which names the client. Choosing an answer on a
+  form, such as a radio button, never asks. The prompt opens in the window of
+  the connection. If Linen cannot show it, the client gets a message that says
+  so. An approval saved during a connection lasts only for that connection.
+- **Addresses.** After a client reads a page, it opens addresses from search
+  results or page links, as the assistant does. For any other address, Linen
+  asks you before it opens the page.
 - **One at a time.** External calls run one at a time. Starting a task in
   Linen's assistant cancels an active external call.
 
