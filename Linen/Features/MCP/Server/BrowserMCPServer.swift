@@ -184,9 +184,9 @@ final class BrowserMCPServer {
             },
             toolkit: makeToolkit?(browser),
             unavailableReason: { [weak self, weak browser, weak context] in
-                guard let browser else { return String(localized: "The Linen window this connection used was closed. Reconnect the client.") }
+                guard let browser else { return "The Linen window this connection used was closed. Reconnect the client." }
                 guard browser.context === context else {
-                    return String(localized: "The Linen window this connection used switched profiles. Reconnect the client.")
+                    return "The Linen window this connection used switched profiles. Reconnect the client."
                 }
                 return self?.unavailableReason(browser)
             },

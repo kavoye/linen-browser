@@ -49,16 +49,16 @@ final class BrowserApplication {
 
     private func mcpUnavailableReason(for browser: BrowserModel) -> String? {
         guard let window = windows.first(where: { $0.browser === browser }) else {
-            return String(localized: "The Linen window this connection used was closed. Reconnect the client.")
+            return "The Linen window this connection used was closed. Reconnect the client."
         }
         if window.profiles.isPrivate {
-            return String(localized: "The Linen window this connection uses is in private browsing. Leave private browsing, then retry.")
+            return "The Linen window this connection uses is in private browsing. Leave private browsing, then retry."
         }
         if window.isSwitchingProfile {
-            return String(localized: "Linen is switching profiles in that window. Retry in a moment.")
+            return "Linen is switching profiles in that window. Retry in a moment."
         }
         if window.agentTurns.isRunning {
-            return String(localized: "Linen’s own assistant is working in that window. Retry after it finishes.")
+            return "Linen’s own assistant is working in that window. Retry after it finishes."
         }
         return nil
     }

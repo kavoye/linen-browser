@@ -3009,9 +3009,6 @@
     "Linen deletes the key from your Keychain. To use %@ again, add a new key." : {
 
     },
-    "Linen is switching profiles in that window. Retry in a moment." : {
-      "comment" : "MCP error: the window the connection is tied to is switching profiles right now. Returned to the external app connected through MCP as the reason a tool call failed; that app may show it to its user. “Reconnect the client” means disconnect and connect that app again."
-    },
     "Linen is using %@ instead." : {
       "comment" : "Settings → Assistant. %@ is the provider name of the stand-in, e.g. \"Apple Intelligence\". Caption shown when the chosen provider is not ready and another one serves replies. Linen is the application name and is never translated."
     },
@@ -3047,9 +3044,6 @@
     },
     "Linen updates when a version is ready for everyone." : {
       "comment" : "Caption under the Update channel menu in Settings > About while Release is chosen. Describes the chosen channel, not the other one. Must stay on one line — about 57 characters."
-    },
-    "Linen’s own assistant is working in that window. Retry after it finishes." : {
-      "comment" : "MCP error: Linen’s built-in assistant is running a task in the window the connection is tied to. Returned to the external app connected through MCP as the reason a tool call failed; that app may show it to its user. “Reconnect the client” means disconnect and connect that app again."
     },
     "Link Copied" : {
       "comment" : "Brief notice confirming the page's address is now on the clipboard. Title Case, as the app's other short notices are; a past participle, not a command."
@@ -5916,15 +5910,6 @@
     },
     "The Keychain refused to store the key (error %d)." : {
       "comment" : "Error shown when the API key could not be saved. %d is the numeric error code macOS reported. Key means API key; Keychain is Apple’s password store — use Apple’s own name for it."
-    },
-    "The Linen window this connection used switched profiles. Reconnect the client." : {
-      "comment" : "MCP error: the window the connection was tied to switched to a different profile. Returned to the external app connected through MCP as the reason a tool call failed; that app may show it to its user. “Reconnect the client” means disconnect and connect that app again."
-    },
-    "The Linen window this connection used was closed. Reconnect the client." : {
-      "comment" : "MCP error: the window the connection was tied to is closed. Returned to the external app connected through MCP as the reason a tool call failed; that app may show it to its user. “Reconnect the client” means disconnect and connect that app again."
-    },
-    "The Linen window this connection uses is in private browsing. Leave private browsing, then retry." : {
-      "comment" : "MCP error: the window the connection is tied to is in private browsing, where MCP tools don’t run. Returned to the external app connected through MCP as the reason a tool call failed; that app may show it to its user. “Reconnect the client” means disconnect and connect that app again."
     },
     "The list shows the known tracker domains this page refers to. A request that is stopped before it loads can be missing." : {
 
