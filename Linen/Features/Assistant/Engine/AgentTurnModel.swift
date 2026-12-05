@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Kavoye
 // SPDX-License-Identifier: Apache-2.0
 
+import AppKit
 import Foundation
 import Observation
 
@@ -10,9 +11,18 @@ protocol AgentTurnBrowsing: AnyObject {
     func agentAnchorID(forTab tabID: UUID) -> UUID
     func agentContextSummary(mentionedTabIDs: [UUID]) -> String?
     func setAgentWorking(_ isWorking: Bool, inAnchor anchorID: UUID)
+    var agentWindow: NSWindow? { get }
+}
+
+extension AgentTurnBrowsing {
+    var agentWindow: NSWindow? { nil }
 }
 
 extension BrowserModel: AgentTurnBrowsing {
+    var agentWindow: NSWindow? {
+        context.extensions.adapter(for: self)?.nativeWindow
+    }
+
     func ensureAgentTabID() -> UUID {
         ensureActiveTab().id
     }
@@ -229,9 +239,10 @@ final class AgentTurnModel {
         let speech = speechOverride ?? speech
         let modelSettings = modelSettings
         let actionPolicy = actionPolicy
+        let window = browser.agentWindow
         runTask = Task { [weak self] in
             await LLMSettings.$scoped.withValue(modelSettings) {
-                await task.driver.scope(policy: actionPolicy) {
+                await task.driver.scope(policy: actionPolicy, window: window) {
                     await runner.run(
                         utterance: contextualized,
                         task: task,

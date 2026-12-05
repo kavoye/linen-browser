@@ -45,7 +45,7 @@ extension AgentToolkit {
               let previous = browser.tabs.first(where: { $0.id == previousID })
         else { return "" }
         return "The active tab is now “\(current.title)”; your previous call used “\(previous.title)”. "
-            + "Pass page=\"\(previous.id.uuidString)\" to keep working there.\n"
+            + "To keep working there, call switchTab with \"\(previous.id.uuidString)\".\n"
     }
 
     enum TabShare {
@@ -57,12 +57,14 @@ extension AgentToolkit {
 
     func askToShareTab(matching reference: String) async -> TabShare {
         guard let tab = scope.shareableTab(matching: reference) else { return .none }
+        guard !scope.declinedTabIDs.contains(tab.id) else { return .declined }
         switch await AgentAccessConsent.ask(title: tab.title, site: URL(string: tab.urlString)?.displayHost) {
         case .allow:
             guard browser.tabs.contains(where: { $0 === tab }) else { return .unanswered }
             scope.noteShared(tab)
             return .shared
         case .decline:
+            scope.noteDeclined(tab)
             return .declined
         case .unanswered:
             return .unanswered

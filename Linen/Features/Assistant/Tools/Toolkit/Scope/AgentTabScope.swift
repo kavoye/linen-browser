@@ -11,6 +11,7 @@ final class AgentTabScope {
     private var seededTabIDs: Set<UUID> = []
     private(set) var openedTabIDs: Set<UUID> = []
     private(set) var sharedTabIDs: [UUID] = []
+    private(set) var declinedTabIDs: Set<UUID> = []
 
     init(browser: BrowserModel) {
         self.browser = browser
@@ -21,6 +22,7 @@ final class AgentTabScope {
         seededTabIDs = Set(onScreenTabs.map(\.id))
         openedTabIDs = []
         sharedTabIDs = []
+        declinedTabIDs = []
     }
 
     func finish(_ completed: AgentTaskContext) -> Set<UUID>? {
@@ -50,6 +52,10 @@ final class AgentTabScope {
     var onScreenTabs: [BrowserTab] {
         guard let active = browser.activeTab else { return [] }
         return browser.splitPanes ?? [active]
+    }
+
+    func noteDeclined(_ tab: BrowserTab) {
+        declinedTabIDs.insert(tab.id)
     }
 
     func noteShared(_ tab: BrowserTab) {
@@ -95,7 +101,7 @@ final class AgentTabScope {
     }
 
     func contextTab(matching reference: String) -> BrowserTab? {
-        let needle = reference.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
+        let needle = AgentToolkit.contextLabel(reference).title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !needle.isEmpty else { return nil }
         let allowed = contextTabIDs
         let matches = browser.tabs.filter {

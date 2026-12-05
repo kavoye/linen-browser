@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Kavoye
 // SPDX-License-Identifier: Apache-2.0
 
+import AppKit
 import Foundation
 import os
 import WebKit
@@ -27,6 +28,10 @@ final class ActiveTabModel: AgentTurnBrowsing {
 
     func setAgentWorking(_ isWorking: Bool, inAnchor anchorID: UUID) {
         model.setAgentWorking(isWorking, inAnchor: anchorID)
+    }
+
+    var agentWindow: NSWindow? {
+        model.agentWindow
     }
 }
 
