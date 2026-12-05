@@ -638,6 +638,31 @@ struct AgentConsentGateTests {
         #expect(result.hasPrefix("Filled 1 of 1"))
     }
 
+    @Test func aBusinessNameIsAnOrdinaryField() async throws {
+        let webView = await loadedWebView("""
+        <label for="businessName">Business name</label><input id="businessName" name="businessName">
+        <label for="town">Town</label><input id="town" data-linen-contact value="Leeds">
+        """)
+        let observation = await PageDriver.readRenderedPage(webView)
+        let ref = try #require(refs(in: observation, matching: "Business name").first)
+
+        let result = await PageDriver.fillFields([.init(ref: ref, value: "Ada Studio")], in: webView)
+        #expect(result.hasPrefix("Filled 1 of 1"))
+        #expect(observation.contains("\"Leeds\""))
+    }
+
+    @Test func identifierNumbersInPageTextAreHidden() async {
+        let webView = await loadedWebView("""
+        <p>National Insurance number: AB 12 34 56 C</p>
+        <p>Card: 4111 1111 1111 1111. Reference: 1234 5678 9012 3456.</p>
+        """)
+        let observation = await PageDriver.readRenderedPage(webView)
+
+        #expect(!observation.contains("AB 12 34 56 C"))
+        #expect(!observation.contains("4111 1111 1111 1111"))
+        #expect(observation.contains("1234 5678 9012 3456"))
+    }
+
     @Test func aSensitiveFieldIsRefusedEvenByRef() async throws {
         let webView = await loadedWebView(#"<input type="password" placeholder="Password">"#)
         let observation = await PageDriver.readRenderedPage(webView)

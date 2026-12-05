@@ -101,16 +101,30 @@ nonisolated enum PageRuntime {
       };
       const labelOf = (el, kind) => ['button', 'link', 'combobox', 'scrollarea'].includes(kind) ? controlLabel(el) : fieldLabel(el);
 
+      const words = s => norm((s || '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_\-.:\[\]]+/g, ' '));
       const isSensitiveField = el => {
-        if (el.hasAttribute('data-linen-payment-card') || el.hasAttribute('data-linen-contact') || el.hasAttribute('data-linen-password')) return true;
+        if (el.hasAttribute('data-linen-payment-card') || el.hasAttribute('data-linen-password')) return true;
         const kind = ((el.type || '') + '').toLowerCase();
         if (kind === 'password') return true;
         const auto = norm(el.autocomplete).toLowerCase();
-        const hint = (fieldLabel(el) + ' ' + auto + ' ' + norm(el.name) + ' ' + norm(el.id)).toLowerCase();
+        const hint = (fieldLabel(el) + ' ' + auto + ' ' + words(el.name) + ' ' + words(el.id)).toLowerCase();
         if (/(?:^| )(?:current-password|new-password|one-time-code|cc-number|cc-exp|cc-exp-month|cc-exp-year|cc-csc|cc-name)(?: |$)/.test(auto)) return true;
-        return /password|passcode|\bpin\b|cvv|cvc|cvn|card ?number|cardnumber|card verification|security code|iban|sort ?code|routing/.test(hint)
-          || /account ?number|ssn|social security|national insurance|passport|tax ?id|one[- ]?time|\botp\b|2fa|verification code|seed phrase|recovery phrase|private key/.test(hint);
+        return /password|passcode|\bpin\b|\bcvv\b|\bcvc\b|\bcvn\b|card ?number|cardnumber|card verification|security code|\biban\b|sort ?code|routing/.test(hint)
+          || /account ?number|\bssn\b|social security|national insurance|\bnino\b|passport|tax ?id|one[- ]?time|\botp\b|\b2fa\b|verification code|seed phrase|recovery phrase|private key/.test(hint);
       };
+      const luhn = digits => {
+        let sum = 0;
+        for (let i = 0; i < digits.length; i++) {
+          let d = +digits[digits.length - 1 - i];
+          if (i % 2) { d *= 2; if (d > 9) d -= 9; }
+          sum += d;
+        }
+        return sum % 10 === 0;
+      };
+      const hideIdentifiers = text => text
+        .replace(/\b[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z] ?\d{2} ?\d{2} ?\d{2} ?[A-D]\b/g, '[hidden ID number]')
+        .replace(/\b\d{3}-\d{2}-\d{4}\b/g, '[hidden ID number]')
+        .replace(/\b\d(?:[ -]?\d){12,18}\b/g, match => luhn(match.replace(/\D/g, '')) ? '[hidden card number]' : match);
 
       const signature = el => JSON.stringify([kindOf(el), labelOf(el, kindOf(el)), el.id, el.name,
         el.type, el.href, el.getAttribute('formaction'), el.form?.action, el.form?.method]);
@@ -157,7 +171,7 @@ nonisolated enum PageRuntime {
               entry.s = 1;
               entry.f = v ? 1 : 0;
             } else if (v) {
-              entry.v = v.slice(0, 100);
+              entry.v = hideIdentifiers(v).slice(0, 100);
               if (v.length > 100) entry.vt = 1;
             }
           }
@@ -219,7 +233,7 @@ nonisolated enum PageRuntime {
           }
         };
         visit(document.body);
-        return parts;
+        return parts.map(hideIdentifiers);
       };
       const pageText = (viewportOnly = false) => norm(pageParts(viewportOnly).join(' '));
 
