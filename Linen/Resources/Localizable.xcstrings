@@ -596,7 +596,7 @@
 
     },
     "Access lasts until the task ends. Assistant Access settings for the website still apply." : {
-
+      "comment" : "Message in the prompt that asks to read a tab, after the sentence naming the website. “Assistant Access” is the name of a settings section; spell it as that title."
     },
     "Access token" : {
 
@@ -2928,6 +2928,7 @@
 
     },
     "Let “%@” Open %@?" : {
+      "comment" : "Title of the prompt shown when an app connected through MCP asks to open an address that didn’t come from a search result or a page link. The first %@ is the app’s name, e.g. Claude Code. The second %@ is the website’s address, e.g. apple.com. Title Case.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2938,6 +2939,7 @@
       }
     },
     "Let “%@” Read “%@”?" : {
+      "comment" : "Title of the prompt shown when an app connected through MCP asks to read a tab the user didn’t share. The first %@ is the app’s name, e.g. Claude Code. The second %@ is the tab’s page title. Title Case.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2954,10 +2956,10 @@
       "comment" : "Settings, Assistant, OpenAI developer options: caption for the hosted shell switch."
     },
     "Let the Assistant Open %@?" : {
-
+      "comment" : "Title of the prompt shown when Linen’s assistant asks to open an address that didn’t come from a search result or a page link. %@ is the website’s address, e.g. apple.com. Title Case."
     },
     "Let the Assistant Read “%@”?" : {
-
+      "comment" : "Title of the prompt shown when Linen’s assistant asks to read a tab the user didn’t share. %@ is the tab’s page title. Title Case."
     },
     "Library" : {
       "comment" : "Heading of the commands in the ⌘K command palette that open one of the browser’s own pages or panels: history, downloads, settings, extensions. Title Case."
@@ -3008,7 +3010,7 @@
 
     },
     "Linen is switching profiles in that window. Retry in a moment." : {
-
+      "comment" : "MCP error: the window the connection is tied to is switching profiles right now. Returned to the external app connected through MCP as the reason a tool call failed; that app may show it to its user. “Reconnect the client” means disconnect and connect that app again."
     },
     "Linen is using %@ instead." : {
       "comment" : "Settings → Assistant. %@ is the provider name of the stand-in, e.g. \"Apple Intelligence\". Caption shown when the chosen provider is not ready and another one serves replies. Linen is the application name and is never translated."
@@ -3047,7 +3049,7 @@
       "comment" : "Caption under the Update channel menu in Settings > About while Release is chosen. Describes the chosen channel, not the other one. Must stay on one line — about 57 characters."
     },
     "Linen’s own assistant is working in that window. Retry after it finishes." : {
-
+      "comment" : "MCP error: Linen’s built-in assistant is running a task in the window the connection is tied to. Returned to the external app connected through MCP as the reason a tool call failed; that app may show it to its user. “Reconnect the client” means disconnect and connect that app again."
     },
     "Link Copied" : {
       "comment" : "Brief notice confirming the page's address is now on the clipboard. Title Case, as the app's other short notices are; a past participle, not a command."
@@ -5916,13 +5918,13 @@
       "comment" : "Error shown when the API key could not be saved. %d is the numeric error code macOS reported. Key means API key; Keychain is Apple’s password store — use Apple’s own name for it."
     },
     "The Linen window this connection used switched profiles. Reconnect the client." : {
-
+      "comment" : "MCP error: the window the connection was tied to switched to a different profile. Returned to the external app connected through MCP as the reason a tool call failed; that app may show it to its user. “Reconnect the client” means disconnect and connect that app again."
     },
     "The Linen window this connection used was closed. Reconnect the client." : {
-
+      "comment" : "MCP error: the window the connection was tied to is closed. Returned to the external app connected through MCP as the reason a tool call failed; that app may show it to its user. “Reconnect the client” means disconnect and connect that app again."
     },
     "The Linen window this connection uses is in private browsing. Leave private browsing, then retry." : {
-
+      "comment" : "MCP error: the window the connection is tied to is in private browsing, where MCP tools don’t run. Returned to the external app connected through MCP as the reason a tool call failed; that app may show it to its user. “Reconnect the client” means disconnect and connect that app again."
     },
     "The list shows the known tracker domains this page refers to. A request that is stopped before it loads can be missing." : {
 
@@ -6062,7 +6064,7 @@
       "comment" : "Status line under the assistant’s reply while it waits for the model, before any action has started. Real ellipsis; unlike the row title with the same word, this one is a progress message."
     },
     "This address didn’t come from a search result or a link on a page. Allow it only if you gave it." : {
-
+      "comment" : "Message in the prompt that asks to open an address, shown under the full address. “You gave it” means the user typed or pasted the address in their request."
     },
     "This attachment couldn’t be read." : {
 
@@ -6210,7 +6212,7 @@
 
     },
     "This tab is on %@." : {
-
+      "comment" : "First sentence of the message in the prompt that asks to read a tab. %@ is the website’s address, e.g. apple.com. The next sentence is a separate entry."
     },
     "This website can open this app without asking." : {
 
