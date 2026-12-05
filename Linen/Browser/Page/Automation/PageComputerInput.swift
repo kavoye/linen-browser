@@ -174,7 +174,7 @@ extension PageDriver {
             const label = R.labelOf(el, R.kindOf(el));
             const context = (el.form?.innerText || el.closest('form,[role=dialog]')?.innerText || '').slice(0, 1200);
             const rect = el.getBoundingClientRect();
-            return JSON.stringify({ label, context, signature: JSON.stringify([R.documentID, el.tagName, el.id, el.type, el.href, label, context, rect.x, rect.y, rect.width, rect.height]),
+            return JSON.stringify({ label, context, kind: R.kindOf(el) || '', signature: JSON.stringify([R.documentID, el.tagName, el.id, el.type, el.href, label, context, rect.x, rect.y, rect.width, rect.height]),
               editable: el.isContentEditable || ['INPUT','TEXTAREA'].includes(el.tagName) });
             """
         guard let result = await evaluateJSON(scripted(body), in: view), result["blocked"] as? Bool != true else { throw PageComputerFailure.unavailable }
@@ -205,7 +205,9 @@ extension PageDriver {
             ["ENTER", "RETURN", "SPACE", " "].contains($0.string?.uppercased() ?? "")
         }
         if activates || submitsKey,
-           let category = SensitiveAction.category(of: target["label"] as? String ?? "", context: target["context"] as? String ?? "") {
+           let category = SensitiveAction.category(
+               of: target["label"] as? String ?? "", context: target["context"] as? String ?? "",
+               kind: submitsKey && target["kind"] as? String == "field" ? "" : target["kind"] as? String ?? "") {
             guard await AgentActionConsent.permit(label: target["label"] as? String ?? "Browser action", category: category,
                                                   host: view.url?.host(), authoredByAI: AgentAuthoredText.isPresent(in: view)) else { throw PageComputerFailure.declined }
         }
@@ -324,7 +326,9 @@ extension PageDriver {
             let path = try (action["path"].array ?? []).map { try computerPoint($0, frame: frame) }
             guard (2...50).contains(path.count), let end = path.last else { throw PageComputerFailure.unavailable }
             let destination = try await computerTarget(point: end, in: view)
-            if let category = SensitiveAction.category(of: destination["label"] as? String ?? "", context: destination["context"] as? String ?? "") {
+            if let category = SensitiveAction.category(
+                of: destination["label"] as? String ?? "", context: destination["context"] as? String ?? "",
+                kind: destination["kind"] as? String ?? "") {
                 guard await AgentActionConsent.permit(label: destination["label"] as? String ?? "Drop target", category: category,
                     host: view.url?.host(), authoredByAI: AgentAuthoredText.isPresent(in: view)) else { throw PageComputerFailure.declined }
             }

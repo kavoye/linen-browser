@@ -204,6 +204,18 @@ struct SensitiveActionTests {
         #expect(SensitiveAction.category(of: "Continue", context: "Continue profile setup") == nil)
     }
 
+    @Test func oneWordSignalsInSurroundingTextDoNotMakeAnAnswerConsequential() {
+        let form = "Was your turnover more than £1,000? You may have to pay tax on it. Reply by 31 January."
+        #expect(SensitiveAction.category(of: "Save and continue", context: form) == nil)
+        #expect(SensitiveAction.category(of: "Yes", context: form) == nil)
+    }
+
+    @Test(arguments: ["checkbox", "radio", "field", "select"])
+    func choosingAnAnswerNeverAsks(_ kind: String) {
+        #expect(SensitiveAction.category(of: "Pay now", context: "Checkout. Complete purchase", kind: kind) == nil)
+        #expect(SensitiveAction.category(of: "Pay now", kind: "button") == .purchase)
+    }
+
     /// The decline message has to tell the model to stop, not to improvise -
     /// an agent that reroutes around a refused click has defeated the gate.
     @Test func tellsTheModelToStopRatherThanRetry() {

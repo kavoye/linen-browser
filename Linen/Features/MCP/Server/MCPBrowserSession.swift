@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import AnyLanguageModel
+import AppKit
 import Foundation
 import MCP
 import Observation
@@ -18,6 +19,7 @@ final class MCPBrowserSession: Identifiable {
     @ObservationIgnored private let browser: BrowserModel
     @ObservationIgnored private let available: () -> Bool
     @ObservationIgnored private let approve: (String, MCPClientIdentity?) async -> Bool
+    @ObservationIgnored private let window: () -> NSWindow?
     @ObservationIgnored private let toolkit: AgentToolkit
     @ObservationIgnored private let tools: [String: any AnyLanguageModel.Tool]
     @ObservationIgnored private let actionPolicy = AgentActionPolicy(storage: MCPActionGrantStorage())
@@ -42,9 +44,11 @@ final class MCPBrowserSession: Identifiable {
         available: @escaping () -> Bool,
         approve: @escaping (String, MCPClientIdentity?) async -> Bool = MCPAccessConsent.approve,
         toolkit: AgentToolkit? = nil,
-        idle: Duration = .seconds(20)
+        idle: Duration = .seconds(20),
+        window: @escaping () -> NSWindow? = { nil }
     ) {
         self.browser = browser
+        self.window = window
         self.idle = idle
         self.available = available
         self.approve = approve
@@ -94,7 +98,7 @@ final class MCPBrowserSession: Identifiable {
             return failure("The arguments for \(name) don’t match its schema.")
         }
         prepareTask()
-        return await AgentDriver.external(name: displayName).scope(policy: actionPolicy) {
+        return await AgentDriver.external(name: displayName).scope(policy: actionPolicy, window: window()) {
             toolkit.resetToolOutcome()
             let output: String
             do {

@@ -614,6 +614,30 @@ struct AgentConsentGateTests {
         #expect(await js(webView, "window.__continued") as? Int == 1)
     }
 
+    @Test func answeringAQuestionOnAFormThatMentionsPaymentDoesNotAsk() async throws {
+        let webView = await loadedWebView("""
+        <form onsubmit="return false;">
+          <p>Was your turnover more than £1,000? You may have to pay tax on it.</p>
+          <label><input type="radio" name="turnover" value="yes"> Yes</label>
+          <label><input type="radio" name="turnover" value="no"> No</label>
+          <button>Save and continue</button>
+        </form>
+        """)
+        let observation = await PageDriver.readRenderedPage(webView)
+        let ref = try #require(refs(in: observation, matching: "Yes").first)
+
+        var asked = false
+        let result = await AgentActionConsent.$decisionForTesting.withValue(.init({ _, _, _ in
+            asked = true
+            return .decline
+        })) {
+            await PageDriver.fillFields([.init(ref: ref, value: "true")], in: webView)
+        }
+
+        #expect(!asked)
+        #expect(result.hasPrefix("Filled 1 of 1"))
+    }
+
     @Test func aSensitiveFieldIsRefusedEvenByRef() async throws {
         let webView = await loadedWebView(#"<input type="password" placeholder="Password">"#)
         let observation = await PageDriver.readRenderedPage(webView)

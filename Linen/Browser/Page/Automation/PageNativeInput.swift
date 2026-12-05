@@ -52,13 +52,14 @@ extension PageDriver {
         guard view.window != nil else { return "Keyboard input requires a visible tab. Switch to the page first." }
         let resolved = await resolve(ref: ref, label: "", kinds: #"["field","button","link","checkbox","radio","combobox","select","scrollarea"]"#, in: view)
         guard case .success(let found) = resolved else { return staleMessage }
-        if key == "Enter" || key == "Space", let category = SensitiveAction.category(of: found.label, context: found.context) {
+        if key == "Enter" || key == "Space", let category = SensitiveAction.category(
+            of: found.label, context: found.context, kind: found.kind == "field" ? "" : found.kind) {
             guard
                 await AgentActionConsent.permit(
                     label: found.label, category: category, host: (selectedFrame?.url ?? view.url)?.host(),
                     authoredByAI: AgentAuthoredText.isPresent(in: view))
             else {
-                return SensitiveAction.declined(found.label, category: category)
+                return AgentActionConsent.refusal(found.label, category: category)
             }
         }
         guard await validateObservation(in: view, ref: ref), let window = view.window else { return staleMessage }

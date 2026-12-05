@@ -181,7 +181,10 @@ final class BrowserMCPServer {
                 guard let browser else { return false }
                 return await approve(client, identity, browser.context.extensions.adapter(for: browser)?.nativeWindow)
             },
-            toolkit: makeToolkit?(browser)
+            toolkit: makeToolkit?(browser),
+            window: { [weak browser] in
+                browser.flatMap { $0.context.extensions.adapter(for: $0)?.nativeWindow }
+            }
         )
     }
 

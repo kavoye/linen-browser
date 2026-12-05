@@ -210,7 +210,7 @@ enum PageDriver {
             if let refusal = await clickRefusal(ref: ref, label: label, found: found, in: webView, constraints: constraints) {
                 return refusal
             }
-            if let category = SensitiveAction.category(of: found.label, context: found.context) {
+            if let category = SensitiveAction.category(of: found.label, context: found.context, kind: found.kind) {
                 let permitted = await AgentActionConsent.permit(
                     label: found.label,
                     category: category,
@@ -218,7 +218,7 @@ enum PageDriver {
                     authoredByAI: AgentAuthoredText.isPresent(in: webView)
                 )
                 guard permitted else {
-                    return SensitiveAction.declined(found.label, category: category)
+                    return AgentActionConsent.refusal(found.label, category: category)
                 }
                 guard PageAutomationGuard.allowsExecution else { return Self.staleMessage }
                 if category == .publication {
@@ -334,7 +334,7 @@ enum PageDriver {
                     authoredByAI: true
                 )
                 guard permitted else {
-                    return SensitiveAction.declined(found.label, category: category)
+                    return AgentActionConsent.refusal(found.label, category: category)
                 }
             }
             await announce(ref: found.ref, in: webView, pause: announced)

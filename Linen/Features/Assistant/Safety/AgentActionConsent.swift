@@ -10,11 +10,14 @@ enum AgentActionConsent {
         case allowOnce
         case allowAlways
         case decline
+        case unanswered
     }
 
     @TaskLocal static var decisionForTesting: Stub?
     @TaskLocal static var scopedPolicy: AgentActionPolicy?
     @TaskLocal static var externalClientName: String?
+    @TaskLocal static var presentingWindow: NSWindow?
+    private(set) static var lastRequestWentUnanswered = false
 
     struct Stub: @unchecked Sendable {
         let decide: (String, SensitiveAction.Category, String?) -> Decision
@@ -32,6 +35,7 @@ enum AgentActionConsent {
         policy: AgentActionPolicy = .shared
     ) async -> Bool {
         let policy = scopedPolicy ?? policy
+        lastRequestWentUnanswered = false
         if policy.isAlwaysAllowed(category, host: host) {
             return true
         }
@@ -43,7 +47,7 @@ enum AgentActionConsent {
             case .allowAlways:
                 policy.allowAlways(category, host: host)
                 return true
-            case .decline:
+            case .decline, .unanswered:
                 return false
             }
         }
@@ -56,7 +60,16 @@ enum AgentActionConsent {
             return true
         case .decline:
             return false
+        case .unanswered:
+            lastRequestWentUnanswered = true
+            return false
         }
+    }
+
+    static func refusal(_ label: String, category: SensitiveAction.Category) -> String {
+        guard lastRequestWentUnanswered else { return SensitiveAction.declined(label, category: category) }
+        return "Linen couldn’t show the prompt to allow “\(label)”, so nothing was done. "
+            + "Ask the user to bring Linen to the front, then try once more."
     }
 
     /// Deny requests in tests because `runModal()` would wait indefinitely for user input.
@@ -70,7 +83,7 @@ enum AgentActionConsent {
         host: String?,
         authoredByAI: Bool = false
     ) async -> Decision {
-        guard !isRunningTests, !Task.isCancelled else { return .decline }
+        guard !isRunningTests, !Task.isCancelled else { return .unanswered }
         let site = AgentActionPolicy.normalizedHost(host)
 
         let alert = NSAlert()
@@ -99,8 +112,10 @@ enum AgentActionConsent {
         alert.addButton(withTitle: String(localized: "Cancel"))
         alert.buttons.last?.keyEquivalent = "\u{1b}"
 
-        let window = NSApp.keyWindow ?? NSApp.mainWindow
-        if window == nil {
+        let window = presentingWindow ?? NSApp.keyWindow ?? NSApp.mainWindow
+        if window == nil || externalClientName != nil {
+            window?.deminiaturize(nil)
+            window?.makeKeyAndOrderFront(nil)
             NSApp.activate(ignoringOtherApps: true)
         }
 
@@ -115,11 +130,11 @@ enum AgentActionConsent {
                 Task { @MainActor in window.endSheet(alert.window, returnCode: .abort) }
             }
         } else {
-            guard externalClientName == nil else { return .decline }
+            guard externalClientName == nil else { return .unanswered }
             response = alert.runModal()
         }
 
-        guard !Task.isCancelled else { return .decline }
+        guard !Task.isCancelled, response != .abort else { return .unanswered }
 
         switch response {
         case .alertFirstButtonReturn:

@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Kavoye
 // SPDX-License-Identifier: Apache-2.0
 
+import AppKit
 import Foundation
 
 nonisolated enum AgentDriver: Sendable, Equatable {
@@ -15,10 +16,12 @@ nonisolated enum AgentDriver: Sendable, Equatable {
     }
 
     @MainActor
-    func scope<T>(policy: AgentActionPolicy, _ operation: @MainActor () async -> T) async -> T {
+    func scope<T>(policy: AgentActionPolicy, window: NSWindow? = nil, _ operation: @MainActor () async -> T) async -> T {
         await AgentActionConsent.$scopedPolicy.withValue(policy) {
             await AgentActionConsent.$externalClientName.withValue(externalName) {
-                await operation()
+                await AgentActionConsent.$presentingWindow.withValue(window) {
+                    await operation()
+                }
             }
         }
     }

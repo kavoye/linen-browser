@@ -12,6 +12,7 @@ extension PageDriver {
         let context: String
         var submits = false
         var isLink = false
+        var kind = ""
     }
 
     enum Resolution {
@@ -111,6 +112,7 @@ extension PageDriver {
                 submits: form && ((el.tagName === 'BUTTON' && (el.getAttribute('type') || 'submit') === 'submit')
                   || (el.tagName === 'INPUT' && ['submit', 'image'].includes(el.type))) ? 1 : 0,
                 link: kind === 'link' ? 1 : 0,
+                kind,
                 context
               });
             """)
@@ -144,7 +146,8 @@ extension PageDriver {
                 disabled: object["disabled"] as? Int == 1,
                 context: object["context"] as? String ?? "",
                 submits: object["submits"] as? Int == 1,
-                isLink: object["link"] as? Int == 1
+                isLink: object["link"] as? Int == 1,
+                kind: object["kind"] as? String ?? ""
             ))
     }
 }

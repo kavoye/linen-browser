@@ -62,7 +62,9 @@ extension AgentToolkit {
                 case .some(.sensitive):
                     return "Browser action stopped at a sensitive field. Enter this information yourself."
                 case .some(.declined):
-                    return "Browser action was declined."
+                    return AgentActionConsent.lastRequestWentUnanswered
+                        ? "Linen couldn’t show the prompt for this action, so nothing was done. Ask the user to bring Linen to the front, then try once more."
+                        : "The user declined this browser action. It's theirs to do; do not try another way."
                 case .some(.unsupportedKey):
                     return "Browser action stopped because that key is unsupported."
                 case nil:

@@ -63,11 +63,14 @@ nonisolated enum SensitiveAction {
         }
     }
 
-    static func category(of label: String, context: String = "") -> Category? {
-        let padded = " \(normalized(label + " " + context)) "
-        guard padded.count > 2 else { return nil }
-        for (signal, category) in signalsByLength where padded.contains(" \(signal) ") {
-            return category
+    static func category(of label: String, context: String = "", kind: String = "") -> Category? {
+        guard !["checkbox", "radio", "field", "select"].contains(kind) else { return nil }
+        let ownLabel = " \(normalized(label)) "
+        let surroundings = " \(normalized(context)) "
+        for (signal, category) in signalsByLength {
+            if ownLabel.contains(" \(signal) ") || (signal.contains(" ") && surroundings.contains(" \(signal) ")) {
+                return category
+            }
         }
         return nil
     }
