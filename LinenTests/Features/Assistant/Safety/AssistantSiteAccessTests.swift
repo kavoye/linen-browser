@@ -430,6 +430,46 @@ struct AgentToolkitAccessTests {
         #expect(!output.contains("EXFIL RECEIVED"))
     }
 
+    @Test func anAddressTheUserAllowsOpensAfterReadingPageContent() async throws {
+        let sheet = try await HTTPFixtureServer.start(routes: [
+            "/sheet": .html("<h1>Taxes UK</h1>"),
+        ])
+        let source = try await HTTPFixtureServer.start(routes: [
+            "/": .html("<p>Self Assessment</p>"),
+        ])
+        let browser = BrowserModel(database: .temporary())
+        let tab = browser.newTab(url: try source.url())
+        tab.assistantAccess.persistsAnswers = false
+        tab.assistantAccess.pageChanged(url: try source.url())
+        tab.assistantAccess.set(.readOnly)
+        #expect(await PageSettle.untilIdle(tab.webView, timeout: .seconds(30)))
+
+        let toolkit = AgentToolkit(
+            browser: browser,
+            media: MediaCenter(),
+            log: ConversationLog(database: .temporary())
+        )
+        #expect((await toolkit.readPage()).contains("Self Assessment"))
+
+        let pasted = try sheet.url("/sheet")
+        var asked: String?
+        let declined = await AgentAccessConsent.$decisionForTesting.withValue(.init { address in
+            asked = address
+            return .decline
+        }) {
+            await toolkit.newTab(url: pasted.absoluteString)
+        }
+        #expect(asked == pasted.absoluteString)
+        #expect(declined.contains("didn’t allow"))
+        #expect(browser.tabs.count == 1)
+
+        let opened = await AgentAccessConsent.$decisionForTesting.withValue(.init { _ in .allow }) {
+            await toolkit.newTab(url: pasted.absoluteString)
+        }
+        #expect(!opened.contains("For safety"))
+        #expect(browser.tabs.count == 2)
+    }
+
     @Test func aLinkReadFromThePageCanBeOpenedExactly() async throws {
         let destination = try await HTTPFixtureServer.start(routes: [
             "/article": .html("<h1>Linked article</h1>"),

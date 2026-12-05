@@ -10,6 +10,7 @@ final class AgentTabScope {
     private(set) var task: AgentTaskContext?
     private var seededTabIDs: Set<UUID> = []
     private(set) var openedTabIDs: Set<UUID> = []
+    private(set) var sharedTabIDs: [UUID] = []
 
     init(browser: BrowserModel) {
         self.browser = browser
@@ -19,6 +20,7 @@ final class AgentTabScope {
         self.task = task
         seededTabIDs = Set(onScreenTabs.map(\.id))
         openedTabIDs = []
+        sharedTabIDs = []
     }
 
     func finish(_ completed: AgentTaskContext) -> Set<UUID>? {
@@ -50,10 +52,29 @@ final class AgentTabScope {
         return browser.splitPanes ?? [active]
     }
 
+    func noteShared(_ tab: BrowserTab) {
+        guard !sharedTabIDs.contains(tab.id) else { return }
+        sharedTabIDs.append(tab.id)
+    }
+
     var mentionedTabs: [BrowserTab] {
-        (task?.mentionedTabIDs ?? []).compactMap { id in
+        var ids = task?.mentionedTabIDs ?? []
+        ids += sharedTabIDs.filter { !ids.contains($0) }
+        return ids.compactMap { id in
             browser.tabs.first { $0.id == id }
         }
+    }
+
+    func shareableTab(matching reference: String) -> BrowserTab? {
+        let needle = AgentToolkit.contextLabel(reference).title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !needle.isEmpty else { return nil }
+        let allowed = contextTabIDs
+        let matches = browser.tabs.filter { tab in
+            !allowed.contains(tab.id) && !tab.isPrivate && tab.assistantAccess.effectivePolicy != .deny
+                && (tab.id.uuidString.lowercased() == needle || tab.title.lowercased().contains(needle)
+                    || tab.urlString.lowercased().contains(needle))
+        }
+        return matches.count == 1 ? matches.first : nil
     }
 
     var visibleTaskTab: BrowserTab? {

@@ -27,7 +27,7 @@ struct AgentContextBoundaryTests {
         AgentTaskContext(id: UUID(), tabID: tab.id, mentionedTabIDs: mentioned)
     }
 
-    @Test func switchTabStopsAtTheContextBoundaryWithoutLeakingTitles() {
+    @Test func switchTabStopsAtTheContextBoundaryWithoutLeakingTitles() async {
         let browser = BrowserModel(database: .temporary())
         let secret = browser.newTab()
         secret.customTitle = "Secret research"
@@ -37,11 +37,12 @@ struct AgentContextBoundaryTests {
         let subject = toolkit(browser: browser)
         subject.beginTask(task(on: taskTab))
 
-        let output = subject.switchTab(matching: "Secret")
+        let output = await AgentAccessConsent.$decisionForTesting.withValue(.init { _ in .decline }) {
+            await subject.switchTab(matching: "Secret")
+        }
 
-        #expect(output.contains("No tab in this conversation matches"))
+        #expect(output.contains("didn’t share"))
         #expect(!output.contains("Secret research"))
-        #expect(output.contains("Task page"))
         #expect(browser.activeTab === taskTab)
     }
 
@@ -81,7 +82,7 @@ struct AgentContextBoundaryTests {
         #expect(browser.tabs.count == 2)
     }
 
-    @Test func switchTabReachesAMentionedTab() {
+    @Test func switchTabReachesAMentionedTab() async {
         let browser = BrowserModel(database: .temporary())
         let mentioned = browser.newTab()
         mentioned.customTitle = "Nike Air Max"
@@ -91,8 +92,50 @@ struct AgentContextBoundaryTests {
         let subject = toolkit(browser: browser)
         subject.beginTask(task(on: taskTab, mentioning: [mentioned.id]))
 
-        #expect(subject.switchTab(matching: "Nike").contains("Switched"))
+        #expect((await subject.switchTab(matching: "Nike")).contains("Switched"))
         #expect(browser.activeTab === mentioned)
+    }
+
+    @Test func aTabTheUserSharesJoinsTheConversation() async {
+        let browser = BrowserModel(database: .temporary())
+        let sheet = browser.newTab()
+        sheet.customTitle = "Taxes UK"
+        let taskTab = browser.newTab()
+        taskTab.customTitle = "Task page"
+
+        let subject = toolkit(browser: browser)
+        subject.beginTask(task(on: taskTab))
+
+        let output = await AgentAccessConsent.$decisionForTesting.withValue(.init { _ in .allow }) {
+            await subject.switchTab(matching: "Taxes")
+        }
+
+        #expect(output.contains("Switched"))
+        #expect(browser.activeTab === sheet)
+    }
+
+    @Test func aTabTheUserDeclinesStaysOutside() async {
+        let browser = BrowserModel(database: .temporary())
+        let secret = browser.newTab()
+        secret.customTitle = "Secret research"
+        let taskTab = browser.newTab()
+        taskTab.customTitle = "Task page"
+
+        let subject = toolkit(browser: browser)
+        subject.beginTask(task(on: taskTab))
+
+        var asked: String?
+        let output = await AgentAccessConsent.$decisionForTesting.withValue(.init { title in
+            asked = title
+            return .decline
+        }) {
+            await subject.switchTab(matching: "Secret")
+        }
+
+        #expect(asked == "Secret research")
+        #expect(output.contains("didn’t share"))
+        #expect(!output.contains("Secret research"))
+        #expect(browser.activeTab === taskTab)
     }
 
     /// A tab the agent opens during the task joins the conversation: it is
@@ -123,7 +166,7 @@ struct AgentContextBoundaryTests {
         #expect(read.contains("Fresh page"))
         #expect(!read.contains("active tab changed"))
 
-        #expect(subject.switchTab(matching: "Origin").contains("Switched"))
+        #expect((await subject.switchTab(matching: "Origin")).contains("Switched"))
         #expect(browser.activeTab === origin)
     }
 
@@ -142,8 +185,10 @@ struct AgentContextBoundaryTests {
 
         subject.beginTask(task(on: second))
 
-        let output = subject.switchTab(matching: "Alpha")
-        #expect(output.contains("No tab in this conversation matches"))
+        let output = await AgentAccessConsent.$decisionForTesting.withValue(.init { _ in .decline }) {
+            await subject.switchTab(matching: "Alpha")
+        }
+        #expect(output.contains("didn’t share"))
         #expect(!output.contains("Alpha notes"))
         #expect(browser.activeTab === second)
     }

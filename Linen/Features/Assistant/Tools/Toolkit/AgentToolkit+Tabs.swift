@@ -16,7 +16,7 @@ extension AgentToolkit {
             completeTool(step, failed: true)
             return output
         }
-        if let output = outboundDenial(for: url) {
+        if let output = await outboundRefusal(for: url) {
             completeTool(step, failed: true)
             return output
         }
@@ -79,7 +79,7 @@ extension AgentToolkit {
                 completeTool(step, failed: true)
                 return output
             }
-            if let output = outboundDenial(for: url) {
+            if let output = await outboundRefusal(for: url) {
                 completeTool(step, failed: true)
                 return output
             }
@@ -126,10 +126,20 @@ extension AgentToolkit {
         return output
     }
 
-    func switchTab(matching reference: String) -> String {
+    func switchTab(matching reference: String) async -> String {
         let step = beginTool(name: "switchTab")
         if let output = cancellationOutput(for: step) {
             return output
+        }
+        if scope.contextTab(matching: reference) == nil {
+            let share = await askToShareTab(matching: reference)
+            if let output = cancellationOutput(for: step) {
+                return output
+            }
+            if let refusal = Self.shareRefusal(share) {
+                completeTool(step, failed: true)
+                return refusal
+            }
         }
         guard let tab = scope.contextTab(matching: reference) else {
             let output = scope.missingContextTabOutput()
@@ -198,12 +208,27 @@ extension AgentToolkit {
             return "\(index + 1). [\(tab.id.uuidString)] \(tab.title) (\(place))\(active)\(reach)"
         }
         let note = tabs.contains { !readable.contains($0.id) }
-            ? "\nOnly the tabs without “title only” can be read. To read one of the others, "
-                + "switch to it, or ask the person to attach it with @."
+            ? "\nA “title only” tab is readable after the user shares it. Call readPage or switchTab with its pageID; "
+                + "Linen then asks the user to share it."
             : ""
-        let output = "\(tabs.count) tabs open:\n" + lines.joined(separator: "\n") + note
+        let window = driver.externalName == nil ? "" : "\nThese are the tabs of the Linen window this connection uses. "
+            + "Tabs in other Linen windows and private windows are not available."
+        let output = "\(tabs.count) tabs open:\n" + lines.joined(separator: "\n") + note + window
         completeTool(step)
         return output
+    }
+
+    func outboundRefusal(for url: URL) async -> String? {
+        guard let denial = outboundDenial(for: url) else { return nil }
+        switch await AgentAccessConsent.open(url) {
+        case .allow:
+            remember(links: [ConversationLog.ActivityLink(title: url.host() ?? url.absoluteString, url: url)])
+            return Task.isCancelled ? String(localized: "Canceled.") : nil
+        case .decline:
+            return "The user didn’t allow opening this address. Don’t try it again; ask the user for the page they mean."
+        case .unanswered:
+            return denial + " Linen couldn’t ask the user to allow it."
+        }
     }
 
     func adoptOpened(_ tab: BrowserTab) {

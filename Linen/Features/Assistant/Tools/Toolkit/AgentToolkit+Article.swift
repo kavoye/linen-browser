@@ -10,8 +10,9 @@ extension AgentToolkit {
         if let output = cancellationOutput(for: step) {
             return output
         }
-        guard let (webView, note) = readableSurface(named: page) else {
-            let output = onScreenPageDenial(for: page)
+        let reached = await readableSurfaceAskingToShare(named: page)
+        guard let (webView, note) = reached.surface else {
+            let output = reached.denial
             completeTool(step, failed: true)
             return output
         }

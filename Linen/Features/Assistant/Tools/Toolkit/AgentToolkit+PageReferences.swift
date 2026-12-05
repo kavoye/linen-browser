@@ -31,9 +31,64 @@ extension AgentToolkit {
         let needle = reference.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         let scheme = URL(string: needle)?.scheme
         guard scheme != "http", scheme != "https", let active = browser.activeTab, onScreenTabs.contains(where: { $0.id == active.id }),
-              !browser.tabs.contains(where: { $0.title.lowercased().contains(needle) || $0.urlString.lowercased().contains(needle) })
+              !browser.tabs.contains(where: {
+                  $0.id.uuidString.lowercased() == needle || $0.title.lowercased().contains(needle) || $0.urlString.lowercased().contains(needle)
+              })
         else { return nil }
         return (active.webView, "No page matches “\(reference)”, so this is the active page, “\(active.title)”.\n")
+    }
+
+    func tabChangeNote(for webView: WKWebView, requested page: String) -> String {
+        let current = browser.tabs.first { $0.isMaterialised && $0.webView === webView }
+        defer { turn.lastPageTabID = current?.id ?? turn.lastPageTabID }
+        guard page.isEmpty, let current, let previousID = turn.lastPageTabID, previousID != current.id,
+              let previous = browser.tabs.first(where: { $0.id == previousID })
+        else { return "" }
+        return "The active tab is now “\(current.title)”; your previous call used “\(previous.title)”. "
+            + "Pass page=\"\(previous.id.uuidString)\" to keep working there.\n"
+    }
+
+    enum TabShare {
+        case shared
+        case declined
+        case unanswered
+        case none
+    }
+
+    func askToShareTab(matching reference: String) async -> TabShare {
+        guard let tab = scope.shareableTab(matching: reference) else { return .none }
+        switch await AgentAccessConsent.ask(title: tab.title, site: URL(string: tab.urlString)?.displayHost) {
+        case .allow:
+            guard browser.tabs.contains(where: { $0 === tab }) else { return .unanswered }
+            scope.noteShared(tab)
+            return .shared
+        case .decline:
+            return .declined
+        case .unanswered:
+            return .unanswered
+        }
+    }
+
+    func readableSurfaceAskingToShare(named reference: String) async -> (surface: (webView: WKWebView, note: String)?, denial: String) {
+        if let found = readableSurface(named: reference) {
+            return (found, "")
+        }
+        let share = reference.isEmpty ? .none : await askToShareTab(matching: reference)
+        if share == .shared, let found = readableSurface(named: reference) {
+            return (found, "")
+        }
+        return (nil, Self.shareRefusal(share) ?? onScreenPageDenial(for: reference))
+    }
+
+    nonisolated static func shareRefusal(_ share: TabShare) -> String? {
+        switch share {
+        case .declined:
+            "The user didn’t share that tab. Don’t ask for it again; work with what you have or ask the user."
+        case .unanswered:
+            "Linen couldn’t ask the user to share that tab. Ask the user to bring Linen to the front, then try once more."
+        case .shared, .none:
+            nil
+        }
     }
 
     func onScreenPageDenial(for reference: String) -> String {

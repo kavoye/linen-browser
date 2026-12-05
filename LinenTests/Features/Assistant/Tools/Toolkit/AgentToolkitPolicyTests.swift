@@ -80,7 +80,7 @@ struct AgentToolkitPolicyTests {
             ("searchWeb", { await subject.searchWeb(query: "weather") }),
             ("navigate", { await subject.navigate(to: "https://example.com") }),
             ("newTab", { await subject.newTab(url: nil) }),
-            ("switchTab", { subject.switchTab(matching: "example") }),
+            ("switchTab", { await subject.switchTab(matching: "example") }),
             ("closeTab", { subject.closeTab(matching: nil) }),
             ("readPage", { await subject.readPage() }),
             ("readArticle", { await subject.readArticle() }),
@@ -213,7 +213,7 @@ struct AgentToolkitPolicyTests {
         #expect((await subject.searchWeb(query: "  ")).contains("search term"))
         #expect((await subject.navigate(to: "file:///tmp/private")).contains("Invalid URL"))
         #expect((await subject.newTab(url: "javascript:alert(1)")).contains("Invalid URL"))
-        #expect(subject.switchTab(matching: "missing").contains("no tabs"))
+        #expect((await subject.switchTab(matching: "missing")).contains("no tabs"))
         #expect(subject.closeTab(matching: nil).contains("no tabs"))
         #expect((await subject.readPage()).contains("No tab"))
         #expect((await subject.readArticle()).contains("No tab"))
@@ -243,7 +243,7 @@ struct AgentToolkitPolicyTests {
         second.title = "Second project"
         #expect(browser.tabs.count == 2)
 
-        #expect(subject.switchTab(matching: "First").contains("Switched"))
+        #expect((await subject.switchTab(matching: "First")).contains("Switched"))
         #expect(browser.activeTab === first)
         #expect(subject.closeTab(matching: "Second").contains("Closed"))
         #expect(browser.tabs.count == 1)
@@ -394,10 +394,34 @@ struct AgentToolkitPolicyTests {
         subject.beginTask(AgentTaskContext(id: UUID(), tabID: taskTab.id))
 
         // here - and never resolves the background tab.
-        let output = await subject.readPage(page: "nike")
-        #expect(output.contains("No page on screen or mentioned matches"))
+        let output = await AgentAccessConsent.$decisionForTesting.withValue(.init { _ in .decline }) {
+            await subject.readPage(page: "nike")
+        }
+        #expect(output.contains("didn’t share"))
         #expect(!output.contains("<page-content"))
         #expect(!output.contains("call navigate"))
+    }
+
+    @Test func aBackgroundTabTheUserSharesBecomesReadable() async throws {
+        let server = try await HTTPFixtureServer.start(routes: ["/": .html("<h1>Taxes UK totals</h1>")])
+        defer { withExtendedLifetime(server) {} }
+        let browser = BrowserModel(database: .temporary())
+        let taskTab = browser.newTab()
+        let sheet = browser.newTab(url: try server.url())
+        sheet.assistantAccess.persistsAnswers = false
+        sheet.assistantAccess.pageChanged(url: try server.url())
+        sheet.assistantAccess.set(.readOnly)
+        #expect(await PageSettle.untilIdle(sheet.webView, timeout: .seconds(30)))
+        browser.activate(taskTab)
+
+        let subject = toolkit(browser: browser)
+        subject.beginTask(AgentTaskContext(id: UUID(), tabID: taskTab.id))
+
+        let output = await AgentAccessConsent.$decisionForTesting.withValue(.init { _ in .allow }) {
+            await subject.readPage(page: sheet.id.uuidString)
+        }
+        #expect(output.contains("Taxes UK totals"))
+        #expect(browser.activeTab === taskTab)
     }
 
     @Test func keyNamesAreRecognisedForThePressKeyHint() {

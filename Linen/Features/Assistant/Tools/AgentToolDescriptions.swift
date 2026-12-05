@@ -11,13 +11,13 @@ extension AgentToolkit {
         static let askUser = "Ask everything you still need in one call and wait for the answers. One thing per question; put the choices in options."
         static let listTabs = """
             List every tab open in this window, with its title and site. Use this when the user \
-            asks about their tabs as a whole. The list names every tab; reading one still needs \
-            you to switch to it, or the person to attach it.
+            asks about their tabs as a whole. Reading a tab outside this conversation needs the \
+            user to share it: readPage or switchTab with its pageID asks them.
             """
         static let switchTab = """
             Switch to a page in this conversation - on screen, attached by the user, or opened \
-            during this task - by part of its title or site name. For any other tab, ask the user to \
-            attach it with @ or switch to it themselves.
+            during this task - by part of its title, site name, or pageID. For any other tab, Linen \
+            asks the user to share it first.
             """
         static let closeTab = "Close the active tab, or close a tab in this conversation by part of its title."
         static let readPage = "Read the page text and list each control with a [ref] number. Use lookingFor to return only the relevant part."

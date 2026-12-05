@@ -135,7 +135,7 @@ final class AgentToolkit {
             "Screenshot captured.", "Scrolled", "Already at", "Dispatched hover", "Sent ",
         ].contains { output.hasPrefix($0) }
         completeTool(step, failed: !succeeded)
-        return fencedPageOutput(output)
+        return tabChangeNote(for: view, requested: Self.requestedPage ?? "") + fencedPageOutput(output)
     }
 
     func screenshotPage() async -> String {

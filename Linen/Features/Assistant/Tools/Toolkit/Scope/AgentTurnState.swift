@@ -11,6 +11,7 @@ struct AgentTurnState {
     var lastReads: [String: String] = [:]
     var repeatedRead = false
     var lastMiss: String?
+    var lastPageTabID: UUID?
     var withheldTools: Set<String> = []
     var checkedAnswers = 0
     var memoryUpdates: [AgentMemoryUpdate] = []

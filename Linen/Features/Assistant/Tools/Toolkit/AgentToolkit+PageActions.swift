@@ -10,8 +10,9 @@ extension AgentToolkit {
         if let output = cancellationOutput(for: step) {
             return output
         }
-        guard let (webView, note) = readableSurface(named: page) else {
-            let output = onScreenPageDenial(for: page)
+        let reached = await readableSurfaceAskingToShare(named: page)
+        guard let (webView, note) = reached.surface else {
+            let output = reached.denial
             completeTool(step, failed: true)
             return output
         }
@@ -44,7 +45,8 @@ extension AgentToolkit {
         completeTool(step, failed: !output.hasPrefix("PAGE TEXT:"))
         let pageID = pageIdentifier(for: webView)
         let request = [page, lookingFor, String(textOffset), String(controlOffset), scope, String(viewportOnly)].joined(separator: "\u{1F}")
-        return note + fencedPageOutput("pageID: \(pageID)\n" + unchangedRead(output, page: pageID, request: request))
+        return tabChangeNote(for: webView, requested: page) + note
+            + fencedPageOutput("pageID: \(pageID)\n" + unchangedRead(output, page: pageID, request: request))
     }
 
     static let unchangedReadNote = "Nothing changed since your last read of this page. Act on a control below, or answer the user."
