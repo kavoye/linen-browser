@@ -161,6 +161,17 @@ struct MCPPrivacyTests {
         #expect(approvals == 1)
     }
 
+    @Test func anUnavailableWindowSaysWhy() async throws {
+        let browser = BrowserModel(database: .temporary())
+        let subject = MCPBrowserSession(
+            browser: browser, available: { false }, approve: { _, _ in true },
+            unavailableReason: { "Linen’s own assistant is working in that window. Retry after it finishes." }
+        )
+        let result = try await call(subject, "listTabs")
+        #expect(result.isError == true)
+        #expect(text(result).contains("own assistant is working"))
+    }
+
     @Test func badArgumentsFailTheCallInsteadOfTheConnection() async throws {
         let (server, browser, _) = try await fixture()
         defer { _ = server }

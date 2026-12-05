@@ -41,21 +41,45 @@ final class BrowserApplication {
         }.first ?? windows.last { !$0.profiles.isPrivate }
     }
 
-    @ObservationIgnored lazy var mcpServer = BrowserMCPServer(
-        defaults: BrowserMCPServer.appDefaults,
-        target: { [weak self] in
-            guard let coordinator = self?.activeCoordinator,
-                  !coordinator.profiles.isPrivate, !coordinator.isSwitchingProfile
-            else { return nil }
-            return coordinator.browser
-        },
-        available: { [weak self] browser in
-            self?.windows.contains {
-                $0.browser === browser && !$0.profiles.isPrivate
-                    && !$0.isSwitchingProfile && !$0.agentTurns.isRunning
-            } == true
+    @ObservationIgnored lazy var mcpServer: BrowserMCPServer = {
+        let server = makeMCPServer()
+        server.unavailableReason = { [weak self] browser in self?.mcpUnavailableReason(for: browser) }
+        return server
+    }()
+
+    private func mcpUnavailableReason(for browser: BrowserModel) -> String? {
+        guard let window = windows.first(where: { $0.browser === browser }) else {
+            return String(localized: "The Linen window this connection used was closed. Reconnect the client.")
         }
-    )
+        if window.profiles.isPrivate {
+            return String(localized: "The Linen window this connection uses is in private browsing. Leave private browsing, then retry.")
+        }
+        if window.isSwitchingProfile {
+            return String(localized: "Linen is switching profiles in that window. Retry in a moment.")
+        }
+        if window.agentTurns.isRunning {
+            return String(localized: "Linen’s own assistant is working in that window. Retry after it finishes.")
+        }
+        return nil
+    }
+
+    private func makeMCPServer() -> BrowserMCPServer {
+        BrowserMCPServer(
+            defaults: BrowserMCPServer.appDefaults,
+            target: { [weak self] in
+                guard let coordinator = self?.activeCoordinator,
+                      !coordinator.profiles.isPrivate, !coordinator.isSwitchingProfile
+                else { return nil }
+                return coordinator.browser
+            },
+            available: { [weak self] browser in
+                self?.windows.contains {
+                    $0.browser === browser && !$0.profiles.isPrivate
+                        && !$0.isSwitchingProfile && !$0.agentTurns.isRunning
+                } == true
+            }
+        )
+    }
 
     func bootstrap() async {
         guard !isReady else { return }

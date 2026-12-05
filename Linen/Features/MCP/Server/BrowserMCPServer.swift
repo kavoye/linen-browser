@@ -29,6 +29,7 @@ final class BrowserMCPServer {
     @ObservationIgnored private let endpoint: String
     @ObservationIgnored private var listener: LocalMCPListener?
     @ObservationIgnored var makeToolkit: ((BrowserModel) -> AgentToolkit?)?
+    @ObservationIgnored var unavailableReason: (BrowserModel) -> String? = { _ in nil }
     @ObservationIgnored var approveConnection: (String, MCPClientIdentity?, NSWindow?) async -> Bool = MCPAccessConsent.approve
     @ObservationIgnored private var connections: [UUID: Connection] = [:]
     @ObservationIgnored private var generation = UUID()
@@ -182,6 +183,13 @@ final class BrowserMCPServer {
                 return await approve(client, identity, browser.context.extensions.adapter(for: browser)?.nativeWindow)
             },
             toolkit: makeToolkit?(browser),
+            unavailableReason: { [weak self, weak browser, weak context] in
+                guard let browser else { return String(localized: "The Linen window this connection used was closed. Reconnect the client.") }
+                guard browser.context === context else {
+                    return String(localized: "The Linen window this connection used switched profiles. Reconnect the client.")
+                }
+                return self?.unavailableReason(browser)
+            },
             window: { [weak browser] in
                 browser.flatMap { $0.context.extensions.adapter(for: $0)?.nativeWindow }
             }

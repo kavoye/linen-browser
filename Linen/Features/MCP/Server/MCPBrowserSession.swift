@@ -20,6 +20,7 @@ final class MCPBrowserSession: Identifiable {
     @ObservationIgnored private let available: () -> Bool
     @ObservationIgnored private let approve: (String, MCPClientIdentity?) async -> Bool
     @ObservationIgnored private let window: () -> NSWindow?
+    @ObservationIgnored private let unavailableReason: () -> String?
     @ObservationIgnored private let toolkit: AgentToolkit
     @ObservationIgnored private let tools: [String: any AnyLanguageModel.Tool]
     @ObservationIgnored private let actionPolicy = AgentActionPolicy(storage: MCPActionGrantStorage())
@@ -45,10 +46,12 @@ final class MCPBrowserSession: Identifiable {
         approve: @escaping (String, MCPClientIdentity?) async -> Bool = MCPAccessConsent.approve,
         toolkit: AgentToolkit? = nil,
         idle: Duration = .seconds(20),
+        unavailableReason: @escaping () -> String? = { nil },
         window: @escaping () -> NSWindow? = { nil }
     ) {
         self.browser = browser
         self.window = window
+        self.unavailableReason = unavailableReason
         self.idle = idle
         self.available = available
         self.approve = approve
@@ -76,8 +79,12 @@ final class MCPBrowserSession: Identifiable {
 
     func call(name: String, arguments: [String: Value]) async throws -> CallTool.Result {
         guard let tool = tools[name] else { throw MCPError.invalidParams("Unknown tool.") }
-        guard isConnected, available(), !Task.isCancelled else {
-            return failure("Linen is unavailable. Retry after leaving private browsing or after Linen’s assistant finishes.")
+        guard isConnected else {
+            return failure("This connection was disconnected in Linen. Reconnect the client.")
+        }
+        guard available(), !Task.isCancelled else {
+            return failure(unavailableReason()
+                ?? "Linen is unavailable. Retry after leaving private browsing or after Linen’s assistant finishes.")
         }
         guard !busy else { return failure("Another operation is running. Wait for its result.") }
         busy = true
