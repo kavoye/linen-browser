@@ -28,7 +28,11 @@ extension PageDriver {
                 details.append("The page changed. Read the fresh controls before filling remaining fields.")
                 break
             }
-            if let state = await batchState(in: webView), state != initial {
+            guard let state = await batchState(in: webView) else {
+                details.append("The page changed. Read the fresh controls before filling remaining fields.")
+                break
+            }
+            if state != initial {
                 guard let controls = await visibleControlCount(in: webView), controls > initialControls else {
                     details.append("The page changed. Read the fresh controls before filling remaining fields.")
                     break
