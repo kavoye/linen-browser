@@ -98,8 +98,15 @@ final class MCPBrowserSession: Identifiable {
         if approval == nil {
             approval = await approve(displayName, identity)
         }
-        guard approval == true, isConnected, available(), !Task.isCancelled else {
+        guard approval == true else {
             return failure("The user didn’t allow this connection in Linen. Reconnecting the client asks them again.")
+        }
+        guard isConnected else {
+            return failure("This connection was disconnected in Linen. Reconnect the client.")
+        }
+        guard available(), !Task.isCancelled else {
+            return failure(unavailableReason()
+                ?? "Linen is unavailable. Retry after leaving private browsing or after Linen’s assistant finishes.")
         }
         guard let content = Self.content(from: arguments) else {
             return failure("The arguments for \(name) don’t match its schema.")
