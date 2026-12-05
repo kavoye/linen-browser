@@ -139,6 +139,9 @@ extension PageDriver {
         guard let foundRef = object["ref"] as? Int else {
             return .failure("The page didn't respond. It may still be loading - try readPage.")
         }
+        if ref == 0 {
+            observation(in: webView)?.admit(foundRef, to: expectedObservation)
+        }
         return .success(
             Resolved(
                 ref: foundRef,

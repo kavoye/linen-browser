@@ -16,17 +16,30 @@ extension PageDriver {
         else {
             return "Use one to 32 distinct field refs from the latest page observation."
         }
-        guard let initial = await batchState(in: webView) else { return staleMessage }
+        guard var initial = await batchState(in: webView), var initialControls = await visibleControlCount(in: webView) else {
+            return staleMessage
+        }
         let documentID = observation(in: webView)?.documentID
         var completed: [FieldValue] = []
         var details: [String] = []
+        var changed = false
         for (index, field) in fields.enumerated() {
-            guard !Task.isCancelled, PageAutomationGuard.allowsExecution,
-                !webView.isLoading, await batchState(in: webView) == initial,
-                await validateObservation(in: webView, ref: field.ref)
-            else {
+            guard !Task.isCancelled, PageAutomationGuard.allowsExecution, !webView.isLoading else {
                 details.append("The page changed. Read the fresh controls before filling remaining fields.")
                 break
+            }
+            if let state = await batchState(in: webView), state != initial {
+                guard let controls = await visibleControlCount(in: webView), controls > initialControls else {
+                    details.append("The page changed. Read the fresh controls before filling remaining fields.")
+                    break
+                }
+                initial = state
+                initialControls = controls
+                changed = true
+            }
+            guard await validateObservation(in: webView, ref: field.ref) else {
+                details.append("[\(field.ref)] not filled: the page changed and it is gone or different. Use the fresh controls below.")
+                continue
             }
             let control = await evaluateJSON(scripted("""
                 const el = window.__linenRefs[\(field.ref) - 1];
@@ -84,8 +97,22 @@ extension PageDriver {
         if !retained.isEmpty {
             details.insert("Verified refs: " + retained.map { "[\($0)]" }.joined(separator: ", ") + ".", at: 0)
         }
+        if changed {
+            details.append("The page changed while filling. New controls are listed below.")
+        }
         return "Filled \(retained.count) of \(fields.count) fields. " + details.joined(separator: "\n") + "\n" +
             (await PageAutomationGuard.withCurrentDocument(in: webView) { await snapshot(webView) })
+    }
+
+    private static func visibleControlCount(in webView: WKWebView) async -> Int? {
+        guard PageAutomationGuard.allowsExecution else { return nil }
+        let script = scripted("""
+            const fields = Array.from(R.walk(document.body)).filter(el =>
+              el.matches('input:not([type=hidden]),select,textarea,[contenteditable="true"],[role=radio],[role=checkbox],[role=textbox]')
+              && R.visible(el));
+            return JSON.stringify({ count: fields.length });
+            """)
+        return await evaluateJSON(script, in: webView)?["count"] as? Int
     }
 
     private static func batchState(in webView: WKWebView) async -> String? {

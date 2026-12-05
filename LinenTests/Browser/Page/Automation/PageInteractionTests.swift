@@ -347,6 +347,43 @@ struct PageInteractionTests {
         #expect((await PageDriver.click(ref: 1, label: "", in: view)).hasPrefix("[1] was not listed in that observation."))
     }
 
+    @Test func aLabelReachesAControlBeyondTheListedPage() async {
+        let buttons = (1...60).map { "<button>Choice \($0)</button>" }.joined()
+        let view = await page(buttons + "<button onclick='window.saved=1'>Save and continue</button>")
+        let first = await PageDriver.snapshot(view, controlLimit: 10)
+        #expect(!first.contains("button \"Save and continue\""))
+        let id = PageDriver.observation(in: view)?.id
+
+        let result = await PageDriver.$expectedObservation.withValue(id) {
+            await PageDriver.click(ref: 0, label: "Save and continue", in: view)
+        }
+
+        #expect(result.hasPrefix("Clicked"), "\(result)")
+        #expect(await js(view, "window.saved") as? Int == 1)
+    }
+
+    @Test func aFormsSubmitButtonIsAlwaysListedFirst() async {
+        let fields = (1...60).map { "<input aria-label='Field \($0)'>" }.joined()
+        let view = await page("<form onsubmit='return false'>\(fields)<button>Save and continue</button></form>")
+        let first = await PageDriver.snapshot(view, controlLimit: 10)
+        #expect(first.contains("Save and continue"))
+        #expect(first.contains("controlOffset=10"), "\(first)")
+    }
+
+    @Test func fillingContinuesWhenAnAnswerRevealsMoreFields() async {
+        let view = await page("""
+            <label><input type="radio" name="t" onchange="document.querySelector('#more').hidden=false"> Yes</label>
+            <input aria-label='Business name'>
+            <div id='more' hidden><input aria-label='Turnover'></div>
+            """)
+        _ = await PageDriver.snapshot(view)
+
+        let result = await PageDriver.fillFields([.init(ref: 1, value: "true"), .init(ref: 2, value: "Ada Studio")], in: view)
+
+        #expect(result.hasPrefix("Filled 2 of 2"), "\(result)")
+        #expect(result.contains("Turnover"))
+    }
+
     @Test func calendarPaginationRecoversFromRefOffsetsAndChangedQueries() async {
         let controls = (1...13).map { "<button>Control \($0)</button>" }.joined()
         let days = (1...30).map {

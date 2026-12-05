@@ -30,8 +30,8 @@ final class PageObservation {
     let id: String
     let documentID: String
     let url: String
-    let refs: Set<Int>
-    let earlier: [(id: String, refs: Set<Int>)]
+    private(set) var refs: Set<Int>
+    private(set) var earlier: [(id: String, refs: Set<Int>)]
     var links: [String] = []
     var previousLinks: [String] = []
 
@@ -47,6 +47,15 @@ final class PageObservation {
 
     func next(id: String, refs: Set<Int>) -> PageObservation {
         PageObservation(id: id, documentID: documentID, url: url, refs: refs, earlier: earlier + [(self.id, self.refs)])
+    }
+
+    func admit(_ ref: Int, to observationID: String?) {
+        guard let observationID, observationID != id else {
+            refs.insert(ref)
+            return
+        }
+        guard let index = earlier.lastIndex(where: { $0.id == observationID }) else { return }
+        earlier[index].refs.insert(ref)
     }
 
     func listed(_ observationID: String?) -> Set<Int>? {

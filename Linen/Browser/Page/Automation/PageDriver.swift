@@ -58,6 +58,7 @@ enum PageDriver {
         let text = PageOutputBudget.prefix(object["text"] as? String ?? "", fitting: min(textLength, available / 2) - PageOutputBudget.cost(added))
         var result = "PAGE TEXT:\n\(text)\n\n" + (added.isEmpty ? "" : "NEW ON PAGE:\n\(added)\n\n") + "CONTROLS:\n"
         var refs = Set<Int>()
+        var listedInOrder = 0
         for control in controls {
             var row = renderControl(control)
             guard !row.isEmpty, let ref = control["r"] as? Int else { continue }
@@ -70,12 +71,15 @@ enum PageDriver {
             guard PageOutputBudget.cost(result + row + "\n") <= available else { break }
             result += row + "\n"
             refs.insert(ref)
+            if control["x"] as? Int != 1 {
+                listedInOrder += 1
+            }
         }
         let totalText = object["textTotal"] as? Int ?? 0
         let start = object["textStart"] as? Int ?? 0
         let nextText = start + text.utf16.count
         let totalControls = object["controlTotal"] as? Int ?? 0
-        let nextControl = (object["controlStart"] as? Int ?? 0) + refs.count
+        let nextControl = (object["controlStart"] as? Int ?? 0) + listedInOrder
         if PageOutputBudget.cost(url) <= 350 {
             result += "\nurl: \(url)"
         }
@@ -96,7 +100,10 @@ enum PageDriver {
         stored.previousLinks = previous?.previousLinks ?? prior?.links ?? []
         observations.setObject(stored, forKey: webView)
         let wholePage = (object["textTotal"] as? Int ?? 0) <= textLength && (object["controlTotal"] as? Int ?? 0) <= controls.count
-        if object["found"] as? Bool == false, (object["frames"] as? Int ?? 0) == 0, wholePage || (textOffset == 0 && controlOffset == 0) {
+        let shownTerms = lookingFor.lowercased().split { !$0.isLetter && !$0.isNumber }.filter { $0.count >= 4 }
+        let shown = !shownTerms.isEmpty && (object["leads"] as? [Any] ?? []).isEmpty
+            && shownTerms.allSatisfy { text.lowercased().contains($0) }
+        if !shown, object["found"] as? Bool == false, (object["frames"] as? Int ?? 0) == 0, wholePage || (textOffset == 0 && controlOffset == 0) {
             let leads = (object["leads"] as? [[String: Any]] ?? []).compactMap { lead -> String? in
                 guard let ref = lead["r"] as? Int, let label = lead["l"] as? String else { return nil }
                 return "[\(ref)] “\(label)”"

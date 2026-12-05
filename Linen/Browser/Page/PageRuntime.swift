@@ -162,6 +162,7 @@ nonisolated enum PageRuntime {
           el.__linenRef = ref;
           refSignatures.set(ref, signature(el));
           const entry = { r: ref, k: kind, l: label };
+          if (kind === 'button' && el.form && (el.type === 'submit' || el.type === 'image')) entry.p = 1;
           if (kind === 'link' && el.href.length <= 2048) entry.h = el.href;
           if (kind === 'field') {
             if (el.readOnly || el.getAttribute('aria-readonly') === 'true') entry.ro = 1;
@@ -415,6 +416,11 @@ nonisolated enum PageRuntime {
           offset = 0;
         }
         lastControlQuery = controlQuery;
+        let page = candidates.slice(offset, offset + controlLimit);
+        if (!terms.length && offset === 0 && candidates.length > controlLimit) {
+          const primaries = candidates.filter(c => c.p && !c.d && !page.includes(c)).slice(0, 3);
+          page = primaries.map(c => ({ ...c, x: 1 })).concat(page);
+        }
         const lowerText = text.toLowerCase();
         const keyTerms = terms.filter(t => t.length >= 4);
         const links = candidates.filter(c => c.k === 'link');
@@ -428,7 +434,7 @@ nonisolated enum PageRuntime {
         const frames = document.querySelectorAll('iframe,frame').length;
         const below = (document.scrollingElement || document.documentElement).scrollHeight - (window.scrollY + window.innerHeight) > 50;
         return { text: text.slice(start, end), textTotal: text.length, textStart: start, added, found, leads, frames, below,
-          controls: candidates.slice(offset, offset + controlLimit), controlTotal: candidates.length, controlStart: offset,
+          controls: page, controlTotal: candidates.length, controlStart: offset,
           controlReset,
           snapshot: window.__linenSnapshot, document: documentID, url: location.href };
       };
