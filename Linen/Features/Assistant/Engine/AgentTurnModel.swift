@@ -15,7 +15,9 @@ protocol AgentTurnBrowsing: AnyObject {
 }
 
 extension AgentTurnBrowsing {
-    var agentWindow: NSWindow? { nil }
+    var agentWindow: NSWindow? {
+        nil
+    }
 }
 
 extension BrowserModel: AgentTurnBrowsing {

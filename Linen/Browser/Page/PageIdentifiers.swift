@@ -4,9 +4,12 @@
 import Foundation
 
 nonisolated enum PageIdentifiers {
+    // swiftlint:disable:next force_try
     private static let nationalInsurance = try! NSRegularExpression(
         pattern: #"\b[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z] ?\d{2} ?\d{2} ?\d{2} ?[A-D]\b"#)
+    // swiftlint:disable:next force_try
     private static let socialSecurity = try! NSRegularExpression(pattern: #"\b\d{3}-\d{2}-\d{4}\b"#)
+    // swiftlint:disable:next force_try
     private static let cardNumber = try! NSRegularExpression(pattern: #"\b\d(?:[ -]?\d){12,18}\b"#)
 
     static func hidden(in text: String) -> String {
@@ -29,7 +32,9 @@ nonisolated enum PageIdentifiers {
             guard var digit = character.wholeNumberValue else { return false }
             if index % 2 == 1 {
                 digit *= 2
-                if digit > 9 { digit -= 9 }
+                if digit > 9 {
+                    digit -= 9
+                }
             }
             sum += digit
         }

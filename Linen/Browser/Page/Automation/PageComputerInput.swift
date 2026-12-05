@@ -176,7 +176,8 @@ extension PageDriver {
             const submitLabels = el.form ? Array.from(el.form.querySelectorAll('button:not([type]),button[type=submit],input[type=submit],input[type=image]'))
               .map(button => R.labelOf(button, 'button')).join(' ').slice(0, 300) : '';
             const rect = el.getBoundingClientRect();
-            return JSON.stringify({ label, context, submitLabels, kind: R.kindOf(el) || '', signature: JSON.stringify([R.documentID, el.tagName, el.id, el.type, el.href, label, context, rect.x, rect.y, rect.width, rect.height]),
+            return JSON.stringify({ label, context, submitLabels, kind: R.kindOf(el) || '',
+              signature: JSON.stringify([R.documentID, el.tagName, el.id, el.type, el.href, label, context, rect.x, rect.y, rect.width, rect.height]),
               editable: el.isContentEditable || ['INPUT','TEXTAREA'].includes(el.tagName) });
             """
         guard let result = await evaluateJSON(scripted(body), in: view), result["blocked"] as? Bool != true else { throw PageComputerFailure.unavailable }
