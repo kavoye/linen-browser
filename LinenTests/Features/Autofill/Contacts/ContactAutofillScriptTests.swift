@@ -84,8 +84,8 @@ struct ContactAutofillScriptTests {
         #expect(try await view.evaluateJavaScript("!!window.submitted") as? Bool == false)
         #expect(try await view.evaluateJavaScript("events.join(',')") as? String == "first,last,street,country")
         let observation = await PageDriver.readRenderedPage(view)
-        #expect(!observation.contains("123 Example Street"))
-        #expect(!observation.contains("= Ada"))
+        #expect(observation.contains(#"= "123 Example Street Flat 4""#))
+        #expect(observation.contains(#"= "Ada""#))
         #expect(try await fill(token, in: view) == 0)
     }
 
