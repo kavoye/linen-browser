@@ -638,6 +638,28 @@ struct AgentConsentGateTests {
         #expect(result.hasPrefix("Filled 1 of 1"))
     }
 
+    @Test func submittingAFieldOnAPaymentFormAsks() async throws {
+        let webView = await loadedWebView("""
+        <form onsubmit="window.__paid=1; return false;">
+          <input aria-label="Amount"><button>Pay</button>
+        </form>
+        """)
+        let observation = await PageDriver.readRenderedPage(webView)
+        let ref = try #require(refs(in: observation, matching: "Amount").first)
+
+        var asked: SensitiveAction.Category?
+        let result = await AgentActionConsent.$decisionForTesting.withValue(.init({ _, category, _ in
+            asked = category
+            return .decline
+        })) {
+            await PageDriver.type(text: "500", intoField: "", ref: ref, submit: true, in: webView)
+        }
+
+        #expect(asked == .purchase)
+        #expect(result.contains("declined"))
+        #expect(await js(webView, "window.__paid") == nil)
+    }
+
     @Test func aBusinessNameIsAnOrdinaryField() async throws {
         let webView = await loadedWebView("""
         <label for="businessName">Business name</label><input id="businessName" name="businessName">

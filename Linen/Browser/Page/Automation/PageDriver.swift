@@ -217,7 +217,7 @@ enum PageDriver {
             if let refusal = await clickRefusal(ref: ref, label: label, found: found, in: webView, constraints: constraints) {
                 return refusal
             }
-            if let category = SensitiveAction.category(of: found.label, context: found.context, kind: found.kind) {
+            if let category = SensitiveAction.category(of: found.label, context: found.context, text: found.text, kind: found.kind) {
                 let permitted = await AgentActionConsent.permit(
                     label: found.label,
                     category: category,
@@ -333,7 +333,8 @@ enum PageDriver {
             if submit, let held = await requestValueRefusal(ref: found.ref, retry: "submit again", in: webView, constraints: constraints) {
                 return held
             }
-            if submit, let category = SensitiveAction.category(of: found.label, context: found.context) {
+            if submit, let category = SensitiveAction.category(
+                of: found.label + " " + found.submitLabels, context: found.context, text: found.text) {
                 let permitted = await AgentActionConsent.permit(
                     label: found.label,
                     category: category,

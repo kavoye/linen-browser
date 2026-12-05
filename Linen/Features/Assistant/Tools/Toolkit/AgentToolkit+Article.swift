@@ -46,7 +46,7 @@ extension AgentToolkit {
         guard let article else {
             return "NO ARTICLE: This page has no main article. Use readPage for its text and controls."
         }
-        let body = article.text
+        let body = PageIdentifiers.hidden(in: article.text)
         let start = min(max(0, offset), body.count)
         let lower = body.index(body.startIndex, offsetBy: start)
         let upper = body.index(lower, offsetBy: min(max(0, budget), body.distance(from: lower, to: body.endIndex)))

@@ -53,7 +53,8 @@ extension PageDriver {
         let resolved = await resolve(ref: ref, label: "", kinds: #"["field","button","link","checkbox","radio","combobox","select","scrollarea"]"#, in: view)
         guard case .success(let found) = resolved else { return staleMessage }
         if key == "Enter" || key == "Space", let category = SensitiveAction.category(
-            of: found.label, context: found.context, kind: found.kind == "field" ? "" : found.kind) {
+            of: found.kind == "field" ? found.label + " " + found.submitLabels : found.label,
+            context: found.context, text: found.text, kind: found.kind == "field" ? "" : found.kind) {
             guard
                 await AgentActionConsent.permit(
                     label: found.label, category: category, host: (selectedFrame?.url ?? view.url)?.host(),

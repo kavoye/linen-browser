@@ -13,6 +13,8 @@ extension PageDriver {
         var submits = false
         var isLink = false
         var kind = ""
+        var text = ""
+        var submitLabels = ""
     }
 
     enum Resolution {
@@ -102,9 +104,11 @@ extension PageDriver {
                 el.getAttribute && el.getAttribute('formaction'),
                 el.getAttribute && el.getAttribute('onclick'),
                 form && form.getAttribute('action'),
-                form && form.getAttribute('aria-label'),
-                form && form.innerText
+                form && form.getAttribute('aria-label')
               ].filter(Boolean).join(' ')).slice(0, 800);
+              const text = R.norm(form ? form.innerText : '').slice(0, 800);
+              const submitLabels = form ? Array.from(form.querySelectorAll('button:not([type]),button[type=submit],input[type=submit],input[type=image]'))
+                .map(button => R.labelOf(button, 'button')).join(' ').slice(0, 300) : '';
               return JSON.stringify({
                 ref: el.__linenRef || window.__linenRefs.push(el),
                 label: R.labelOf(el, kind),
@@ -113,7 +117,9 @@ extension PageDriver {
                   || (el.tagName === 'INPUT' && ['submit', 'image'].includes(el.type))) ? 1 : 0,
                 link: kind === 'link' ? 1 : 0,
                 kind,
-                context
+                context,
+                text,
+                submitLabels
               });
             """)
         guard let object = await evaluateJSON(script, in: webView) else {
@@ -150,7 +156,9 @@ extension PageDriver {
                 context: object["context"] as? String ?? "",
                 submits: object["submits"] as? Int == 1,
                 isLink: object["link"] as? Int == 1,
-                kind: object["kind"] as? String ?? ""
+                kind: object["kind"] as? String ?? "",
+                text: object["text"] as? String ?? "",
+                submitLabels: object["submitLabels"] as? String ?? ""
             ))
     }
 }

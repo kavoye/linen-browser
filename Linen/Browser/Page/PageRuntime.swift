@@ -109,7 +109,8 @@ nonisolated enum PageRuntime {
         const auto = norm(el.autocomplete).toLowerCase();
         const hint = (fieldLabel(el) + ' ' + auto + ' ' + words(el.name) + ' ' + words(el.id)).toLowerCase();
         if (/(?:^| )(?:current-password|new-password|one-time-code|cc-number|cc-exp|cc-exp-month|cc-exp-year|cc-csc|cc-name)(?: |$)/.test(auto)) return true;
-        return /password|passcode|\bpin\b|\bcvv\b|\bcvc\b|\bcvn\b|card ?number|cardnumber|card verification|security code|\biban\b|sort ?code|routing/.test(hint)
+        if (/(?:^| )postal-code(?: |$)/.test(auto)) return false;
+        return /password|passcode|\bpin\b(?! ?code)|cvv|cvc|cvn|card ?number|cardnumber|card verification|security code|iban|sort ?code|routing/.test(hint)
           || /account ?number|\bssn\b|social security|national insurance|\bnino\b|passport|tax ?id|one[- ]?time|\botp\b|\b2fa\b|verification code|seed phrase|recovery phrase|private key/.test(hint);
       };
       const luhn = digits => {

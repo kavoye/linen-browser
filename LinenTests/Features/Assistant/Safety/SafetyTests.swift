@@ -206,8 +206,20 @@ struct SensitiveActionTests {
 
     @Test func oneWordSignalsInSurroundingTextDoNotMakeAnAnswerConsequential() {
         let form = "Was your turnover more than £1,000? You may have to pay tax on it. Reply by 31 January."
-        #expect(SensitiveAction.category(of: "Save and continue", context: form) == nil)
-        #expect(SensitiveAction.category(of: "Yes", context: form) == nil)
+        #expect(SensitiveAction.category(of: "Save and continue", text: form) == nil)
+        #expect(SensitiveAction.category(of: "Yes", text: form) == nil)
+    }
+
+    @Test func articleTextHidesIdentifierNumbers() {
+        let text = PageIdentifiers.hidden(in: "NI AB 12 34 56 C, card 4111 1111 1111 1111, ref 1234 5678 9012 3456")
+        #expect(!text.contains("AB 12 34 56 C"))
+        #expect(!text.contains("4111 1111 1111 1111"))
+        #expect(text.contains("1234 5678 9012 3456"))
+    }
+
+    @Test func submittingAFieldCountsTheFormsSubmitButton() {
+        #expect(SensitiveAction.category(of: "Amount Pay", text: "Send £500") == .purchase)
+        #expect(SensitiveAction.category(of: "Continue", context: "/checkout/pay") == .purchase)
     }
 
     @Test(arguments: ["checkbox", "radio", "field", "select"])
