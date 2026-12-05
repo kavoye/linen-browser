@@ -4,174 +4,6 @@
     "" : {
       "comment" : "Not shown to anyone: the empty branch of a conditional tooltip on the sidebar's New Tab and Settings rows, used when the sidebar is wide enough to show the row's own title. Leave the translation empty."
     },
-    "Add an OpenAI API key in Assistant to use these voices." : {
-      "comment" : "Voice settings: caption shown when no OpenAI API key is set up. OpenAI voices work with any assistant once a key is added."
-    },
-    "Automatic Picture in Picture is off for all websites." : {
-      "comment" : "Caption on the per-website Automatic Picture in Picture row, shown when the setting is off for every website. “Automatic Picture in Picture” is a link to that row on the General page — spell it exactly as that title."
-    },
-    "Back to Pin" : {
-      "comment" : "Command that returns a tab to the page pinned in it: a File menu item and a tab context-menu item. Title Case."
-    },
-    "Block known trackers is off for all websites." : {
-
-    },
-    "Choose whether this website can autoplay video and audio." : {
-
-    },
-    "Choose whether this website can open new windows." : {
-
-    },
-    "Clear cookies, site data, and cache when you quit Linen." : {
-
-    },
-    "Clear history, cookies, and cached files from a time range." : {
-
-    },
-    "Developer Mode" : {
-      "comment" : "Menu bar command under View, in the Developer submenu, shown when the page has no website to name. Title Case."
-    },
-    "Duplicate" : {
-      "comment" : "Item in the context menu of a tab row in the sidebar; it opens a second tab on the same page. Verb, Title Case."
-    },
-    "Fill in forms. Never passwords or payment details." : {
-      "comment" : "Caption for the Type tool in assistant settings."
-    },
-    "Hold Shift over a link to see a summary before opening it." : {
-
-    },
-    "Import bookmarks from an HTML file." : {
-      "comment" : "Settings, General: caption for the bookmark import row."
-    },
-    "Inactive tabs unload to save memory until you open them." : {
-      "comment" : "Caption under the Sleep inactive tabs setting in General settings."
-    },
-    "Let OpenAI run shell commands. OpenAI may charge extra." : {
-      "comment" : "Settings, Assistant, OpenAI developer options: caption for the hosted shell switch."
-    },
-    "Linen on GitHub…" : {
-      "comment" : "The Help menu item that opens Linen’s GitHub repository in a new tab. “GitHub” is a product name."
-    },
-    "No warning for this website until its certificate changes." : {
-      "comment" : "Caption for the untrusted-certificate row on a website’s page in Websites settings."
-    },
-    "OpenAI keeps a copy you can retrieve through its API." : {
-      "comment" : "Settings, Assistant, OpenAI data and privacy: caption for storing replies in the user’s OpenAI account."
-    },
-    "Put appearance, search, privacy, and more back to defaults." : {
-      "comment" : "Description of the Reset settings row, shown under the row on the Advanced page and in the Settings search results. The three nouns name Settings pages, so translate them the same way their page titles are translated. Imperative with a final full stop."
-    },
-    "Show Downloads" : {
-      "comment" : "Menu bar command under View, shortcut ⌥⌘L, which opens the list of downloads. Title Case."
-    },
-    "Move to Window" : {
-
-    },
-    "Next Tab" : {
-      "comment" : "Menu bar command under Window, shortcuts ⇧⌘] and ⌃Tab, which switches to the tab after the current one. Title Case."
-    },
-    "Open as Split" : {
-      "comment" : "Shows a page next to the page already open, as two panes. Two surfaces share it: the context menu of a sidebar row, and the Peek button and menu, which also turn the peeked page into a tab. Title Case."
-    },
-    "Previous Tab" : {
-      "comment" : "Menu bar command under Window, shortcuts ⇧⌘[ and ⌃⇧Tab, which switches to the tab before the current one. Title Case."
-    },
-    "Rename…" : {
-      "comment" : "First item in the context menu of a sidebar folder; it starts editing the folder's name inline. Verb, Title Case. Also the same item on a tab row."
-    },
-    "Reopen Closed Tab" : {
-      "comment" : "Menu bar command under File, shortcut ⇧⌘T. Title Case."
-    },
-    "Reopen Closed Window" : {
-      "comment" : "Menu bar command under File. Title Case."
-    },
-    "Report a Problem…" : {
-      "comment" : "The Help menu item that opens the bug report form on GitHub in a new tab."
-    },
-    "Show History" : {
-      "comment" : "Menu bar command under History, shortcut ⌘Y, which opens the full history list. Title Case."
-    },
-    "Sleep inactive tabs is set to Never, so tabs stay loaded." : {
-      "comment" : "Caption on a website settings page. \"Sleep inactive tabs\" links to that setting; \"Never\" is its menu choice."
-    },
-    "tab.menu.close" : {
-      "comment" : "Item in the context menu of a tab row in the sidebar; it closes that tab. Verb, Title Case.",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Close"
-          }
-        }
-      }
-    },
-    "tab.menu.mute" : {
-      "comment" : "Item in the context menu of a tab row in the sidebar; it silences that tab. Verb, Title Case.",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Mute"
-          }
-        }
-      }
-    },
-    "tab.menu.pin" : {
-      "comment" : "Item in the context menu of a tab row in the sidebar; it pins the page in that tab. Verb, Title Case.",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Pin"
-          }
-        }
-      }
-    },
-    "tab.menu.unmute" : {
-      "comment" : "Item in the context menu of a muted tab row in the sidebar; it lets the sound back. Verb, Title Case.",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Unmute"
-          }
-        }
-      }
-    },
-    "tab.menu.unpin" : {
-      "comment" : "Item in the context menu of a pinned tab row in the sidebar; it takes the pin off the tab. Verb, Title Case.",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Unpin"
-          }
-        }
-      }
-    },
-    "Talk with the assistant. OpenAI charges for each minute." : {
-      "comment" : "Settings, Voice: caption for the Voice conversation switch."
-    },
-    "Unpinned tabs you haven’t used close. Find them with ⌘K." : {
-      "comment" : "Caption under “Archive tabs after” in General settings. ⌘K opens the command palette."
-    },
-    "Video plays in a floating window when you leave its tab." : {
-      "comment" : "Caption under the Automatic Picture in Picture row on the General settings page, and the caption of that same row in Settings search. One full sentence."
-    },
-    "What the assistant remembers about you. It never saves page content, passwords, or payment details." : {
-      "comment" : "Settings, Assistant, Memory: page description."
-    },
-    "When it’s hidden, point to the left edge to see your tabs." : {
-      "comment" : "Caption under the Show sidebar switch in Appearance settings, and its Settings search description."
-    },
-    "Zoom for all websites. You can also zoom a single tab." : {
-
-    },
     "“%@” is playing" : {
       "comment" : "Tooltip on the speaker glyph of a collapsed folder in the sidebar, saying which tab inside it is making sound. %@ is the tab's title, written by the website — never translated. Keep the curly quotation marks around it."
     },
@@ -763,6 +595,9 @@
     "About Tracker Blocking" : {
 
     },
+    "Access lasts until the task ends. Assistant Access settings for the website still apply." : {
+
+    },
     "Access token" : {
 
     },
@@ -825,6 +660,9 @@
     },
     "Add an API key to use %@." : {
       "comment" : "Settings → Assistant → a provider page. %@ is the provider name, e.g. \"Anthropic\". Caption under the \"Needs a key\" status; the key is an API key."
+    },
+    "Add an OpenAI API key in Assistant to use these voices." : {
+      "comment" : "Voice settings: caption shown when no OpenAI API key is set up. OpenAI voices work with any assistant once a key is added."
     },
     "Add an OpenAI API key in Settings to start a voice conversation." : {
 
@@ -987,6 +825,9 @@
     },
     "Always Translate %@" : {
       "comment" : "Checkmark item in the address bar’s translation menu. %@ is a language name, for example Japanese."
+    },
+    "Always trust this certificate for %@" : {
+      "comment" : "Checkbox on the untrusted-certificate warning. Keeps the exception after Linen quits, until the certificate changes. %@ is the website’s address, e.g. 192.168.1.10:8443."
     },
     "and %lld more" : {
       "comment" : "Last bullet after a list of website names in the extension install confirmation dialog, when more than eight sites are covered. %lld is how many further websites are not listed. It sits after a bullet character supplied by the app, so it starts mid-line and takes no full stop.",
@@ -1224,6 +1065,9 @@
     "Automatic Picture in Picture" : {
       "comment" : "Title of the row that makes video float in its own window on its own: on the General settings page, in Settings search, on a single website’s page under Websites, and in the Site Settings menu in the toolbar. “Picture in Picture” is the macOS name of that window — use the system’s own wording. Title Case."
     },
+    "Automatic Picture in Picture is off for all websites." : {
+      "comment" : "Caption on the per-website Automatic Picture in Picture row, shown when the setting is off for every website. “Automatic Picture in Picture” is a link to that row on the General page — spell it exactly as that title."
+    },
     "Automatic Picture in Picture is off while \"Show video in the player\" is on in Experiments." : {
 
     },
@@ -1244,6 +1088,9 @@
     },
     "Back to %@" : {
       "comment" : "Tooltip on the return arrow of a bookmarked tab that has wandered off its anchor — on the sidebar row and on the toolbar's bookmark button. %@ is the bookmarked page's own title or host, or the fallback phrase “the bookmarked page”, so it drops in mid-sentence. “Back” is directional, not the browser's Back command."
+    },
+    "Back to Pin" : {
+      "comment" : "Command that returns a tab to the page pinned in it: a File menu item and a tab context-menu item. Title Case."
     },
     "Back to Pinned Page" : {
       "comment" : "Command that returns a tab to the page pinned in it: a File menu item, a search palette command, and a tab context-menu item. Title Case, as menu commands are."
@@ -1279,6 +1126,9 @@
       "comment" : "One line in the bulleted list of what an extension will be able to do, in the install confirmation sheet. It completes “It will also be able to:”."
     },
     "Block known trackers" : {
+
+    },
+    "Block known trackers is off for all websites." : {
 
     },
     "Block pop-ups" : {
@@ -1572,6 +1422,12 @@
     "Choose what to clear and how far back to go. This can’t be undone." : {
       "comment" : "Message in that dialog, naming its two controls: the checkboxes for what, and the time-range menu for how far back. Do not list the kinds themselves here — they are the checkbox labels, and unticking one would make a list go stale. Curly apostrophe."
     },
+    "Choose whether this website can autoplay video and audio." : {
+
+    },
+    "Choose whether this website can open new windows." : {
+
+    },
     "Choose whether you can retrieve replies through the OpenAI API." : {
 
     },
@@ -1605,8 +1461,14 @@
     "Clear Context" : {
       "comment" : "Destructive button in the alert that resets what the assistant remembers in the current chat."
     },
+    "Clear cookies, site data, and cache when you quit Linen." : {
+
+    },
     "Clear download list" : {
       "comment" : "Title of the Downloads settings row that chooses when finished downloads leave the list, and its Settings search entry. Only the list is cleared; the files stay on disk. Sentence case."
+    },
+    "Clear history, cookies, and cached files from a time range." : {
+
     },
     "Clear history?" : {
       "comment" : "Heading of the confirmation sheet for deleting all browsing history, raised from the History page, the History menu and the command palette. The detail sentence and buttons are separate entries."
@@ -2123,6 +1985,9 @@
     "Developer" : {
 
     },
+    "Developer Mode" : {
+      "comment" : "Menu bar command under View, in the Developer submenu, shown when the page has no website to name. Title Case."
+    },
     "Developer Mode for “%@”" : {
 
     },
@@ -2235,6 +2100,9 @@
     },
     "Drop here to open in split view" : {
       "comment" : "Caption in the empty region that opens when a page is dragged over the window; the pages already open have moved aside to make it. It names what a release there does. Sentence case, no final period."
+    },
+    "Duplicate" : {
+      "comment" : "Item in the context menu of a tab row in the sidebar; it opens a second tab on the same page. Verb, Title Case."
     },
     "Duplicate Tab" : {
       "comment" : "Item in the context menu of a tab row in the sidebar; it opens a second tab on the same page. Verb plus object, Title Case."
@@ -2528,6 +2396,9 @@
     "Fill form controls together without submitting." : {
 
     },
+    "Fill in forms. Never passwords or payment details." : {
+      "comment" : "Caption for the Type tool in assistant settings."
+    },
     "Fill Multiple Fields" : {
 
     },
@@ -2789,6 +2660,9 @@
     "Hold %@ again to speak." : {
       "comment" : "Status message shown right after the user allows the microphone. %@ is the push-to-talk shortcut drawn as text, e.g. “⌥Space”. Again means the first press only asked for permission, so the key has to be held once more."
     },
+    "Hold Shift over a link to see a summary before opening it." : {
+
+    },
     "Hold Shift over a link to see a summary." : {
       "comment" : "Second of three things to try, on the last onboarding screen. Pointing at a link with Shift held shows a summary of the page."
     },
@@ -2861,6 +2735,9 @@
     "Import Bookmarks" : {
       "comment" : "Heading of the confirmation dialog shown after the file is read and before anything is imported. Title Case."
     },
+    "Import bookmarks from an HTML file." : {
+      "comment" : "Settings, General: caption for the bookmark import row."
+    },
     "Import from Contacts…" : {
 
     },
@@ -2887,6 +2764,9 @@
     },
     "In use, allowed until you leave" : {
       "comment" : "Caption under a permission's name in the site permission panel: the site is using it right now, and the grant lasts only for this visit. Keep the comma, sentence case, one line."
+    },
+    "Inactive tabs unload to save memory until you open them." : {
+      "comment" : "Caption under the Sleep inactive tabs setting in General settings."
     },
     "Inbox" : {
       "comment" : "GitHub panel: the default view that groups pull requests by what needs you."
@@ -3047,8 +2927,37 @@
     "Less transparent" : {
 
     },
+    "Let “%@” Open %@?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Let “%1$@” Open %2$@?"
+          }
+        }
+      }
+    },
+    "Let “%@” Read “%@”?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Let “%1$@” Read “%2$@”?"
+          }
+        }
+      }
+    },
     "Let apps such as Claude Code use the assistant’s tools." : {
       "comment" : "Settings, Assistant: caption for External connections, the MCP server page. Claude Code is an app name."
+    },
+    "Let OpenAI run shell commands. OpenAI may charge extra." : {
+      "comment" : "Settings, Assistant, OpenAI developer options: caption for the hosted shell switch."
+    },
+    "Let the Assistant Open %@?" : {
+
+    },
+    "Let the Assistant Read “%@”?" : {
+
     },
     "Library" : {
       "comment" : "Heading of the commands in the ⌘K command palette that open one of the browser’s own pages or panels: history, downloads, settings, extensions. Title Case."
@@ -3098,11 +3007,17 @@
     "Linen deletes the key from your Keychain. To use %@ again, add a new key." : {
 
     },
+    "Linen is switching profiles in that window. Retry in a moment." : {
+
+    },
     "Linen is using %@ instead." : {
       "comment" : "Settings → Assistant. %@ is the provider name of the stand-in, e.g. \"Apple Intelligence\". Caption shown when the chosen provider is not ready and another one serves replies. Linen is the application name and is never translated."
     },
     "Linen manages model, input, instructions, tools, output limits, storage, service tier, and continuation fields. Use the controls for these settings." : {
 
+    },
+    "Linen on GitHub…" : {
+      "comment" : "The Help menu item that opens Linen’s GitHub repository in a new tab. “GitHub” is a product name."
     },
     "Linen removes the endpoint’s name and URL. Nothing changes on the server." : {
 
@@ -3130,6 +3045,9 @@
     },
     "Linen updates when a version is ready for everyone." : {
       "comment" : "Caption under the Update channel menu in Settings > About while Release is chosen. Describes the chosen channel, not the other one. Must stay on one line — about 57 characters."
+    },
+    "Linen’s own assistant is working in that window. Retry after it finishes." : {
+
     },
     "Link Copied" : {
       "comment" : "Brief notice confirming the page's address is now on the clipboard. Title Case, as the app's other short notices are; a past participle, not a command."
@@ -3484,6 +3402,9 @@
     "Move to Space" : {
 
     },
+    "Move to Window" : {
+
+    },
     "Move up or down a page." : {
       "comment" : "Caption for the Scroll tool in assistant settings."
     },
@@ -3600,6 +3521,9 @@
     },
     "Next paragraph" : {
       "comment" : "Tooltip in reader view while reading aloud: skip to the next paragraph."
+    },
+    "Next Tab" : {
+      "comment" : "Menu bar command under Window, shortcuts ⇧⌘] and ⌃Tab, which switches to the tab after the current one. Title Case."
     },
     "Next Track" : {
 
@@ -3735,6 +3659,9 @@
     },
     "No trackers found" : {
 
+    },
+    "No warning for this website until its certificate changes." : {
+      "comment" : "Caption for the untrusted-certificate row on a website’s page in Websites settings."
     },
     "No webpage is open yet." : {
 
@@ -3895,6 +3822,9 @@
     "Open a web address in the active tab." : {
 
     },
+    "Open as Split" : {
+      "comment" : "Shows a page next to the page already open, as two panes. Two surfaces share it: the context menu of a sidebar row, and the Peek button and menu, which also turn the peeked page into a tab. Title Case."
+    },
     "Open Assistant…" : {
       "comment" : "Button that opens the Assistant settings page."
     },
@@ -3979,14 +3909,14 @@
     "Open Websites" : {
       "comment" : "Tool name in assistant settings: opening a web address."
     },
-    "Skip the warning when a certificate isn’t trusted." : {
-      "comment" : "Caption for the “Allow untrusted certificates” switch in Advanced settings."
-    },
     "OpenAI" : {
 
     },
     "OpenAI compatible" : {
       "comment" : "Small tag beside a user-added endpoint in Settings, naming which API dialect the server speaks. OpenAI is a vendor name — leave as is; only the word compatible is translatable. Very tight space."
+    },
+    "OpenAI keeps a copy you can retrieve through its API." : {
+      "comment" : "Settings, Assistant, OpenAI data and privacy: caption for storing replies in the user’s OpenAI account."
     },
     "OpenAI receives microphone audio during voice chat. The voice is generated by AI." : {
 
@@ -4047,9 +3977,6 @@
     },
     "Other activity" : {
       "comment" : "GitHub inbox section header: notifications that do not need you, like watched repositories."
-    },
-    "Show Other Pane" : {
-      "comment" : "Menu command that moves focus to the second of two pages shown at once, so the address bar and Find follow it. Title Case."
     },
     "Other websites" : {
       "comment" : "Label of the row that sets the answer for every website not listed individually below it, in the Websites permissions section. A noun phrase, not a heading."
@@ -4297,6 +4224,9 @@
     "Previous paragraph" : {
       "comment" : "Tooltip in reader view while reading aloud: go back one paragraph."
     },
+    "Previous Tab" : {
+      "comment" : "Menu bar command under Window, shortcuts ⇧⌘[ and ⌃⇧Tab, which switches to the tab before the current one. Title Case."
+    },
     "Previous Track" : {
 
     },
@@ -4350,6 +4280,9 @@
     },
     "Push to talk" : {
       "comment" : "Title of the Voice settings row for the key held down while speaking, and the same wording in the Settings search index. The established name for hold-to-speak; sentence case."
+    },
+    "Put appearance, search, privacy, and more back to defaults." : {
+      "comment" : "Description of the Reset settings row, shown under the row on the Advanced page and in the Settings search results. The three nouns name Settings pages, so translate them the same way their page titles are translated. Imperative with a final full stop."
     },
     "Qualifier" : {
       "comment" : "Button in the GitHub filter editor that opens a menu of GitHub search terms to add. Use the term GitHub uses in its search documentation for your language."
@@ -4549,9 +4482,6 @@
     "Remember" : {
 
     },
-    "Always trust this certificate for %@" : {
-      "comment" : "Checkbox on the untrusted-certificate warning. Keeps the exception after Linen quits, until the certificate changes. %@ is the website’s address, e.g. 192.168.1.10:8443."
-    },
     "Remember things about me" : {
 
     },
@@ -4664,6 +4594,15 @@
     "Remove…" : {
       "comment" : "Button on the Website Data settings page that opens the confirmation dialog for deleting a website’s stored data. Imperative verb; the real ellipsis is the promise that a dialog follows, so keep it."
     },
+    "Rename…" : {
+      "comment" : "First item in the context menu of a sidebar folder; it starts editing the folder's name inline. Verb, Title Case. Also the same item on a tab row."
+    },
+    "Reopen Closed Tab" : {
+      "comment" : "Menu bar command under File, shortcut ⇧⌘T. Title Case."
+    },
+    "Reopen Closed Window" : {
+      "comment" : "Menu bar command under File. Title Case."
+    },
     "Reopen Last Closed Tab" : {
       "comment" : "Menu bar command under File, shortcut ⇧⌘T. Title Case and established browser terminology."
     },
@@ -4678,6 +4617,9 @@
     },
     "Reply length" : {
 
+    },
+    "Report a Problem…" : {
+      "comment" : "The Help menu item that opens the bug report form on GitHub in a new tab."
     },
     "Repositories" : {
       "comment" : "Command palette GitHub mode: section of repositories."
@@ -5359,11 +5301,17 @@
     "Show details" : {
 
     },
+    "Show Downloads" : {
+      "comment" : "Menu bar command under View, shortcut ⌥⌘L, which opens the list of downloads. Title Case."
+    },
     "Show Frame Rate" : {
 
     },
     "Show full website address" : {
       "comment" : "Title of the General settings switch that shows a page’s whole address in the address field, instead of just the website name and lock, and its Settings search entry. Sentence case."
+    },
+    "Show History" : {
+      "comment" : "Menu bar command under History, shortcut ⌘Y, which opens the full history list. Title Case."
     },
     "Show in Finder" : {
       "comment" : "Tooltip on the small folder button beside a finished download, which reveals the file in the Finder. Finder is Apple’s app name — use Apple’s own name for it, and match Apple’s standard wording for this command."
@@ -5400,6 +5348,9 @@
     },
     "Show only the website. Press ⌘K to open websites and switch tabs." : {
       "comment" : "Caption under the Minimal mode setting."
+    },
+    "Show Other Pane" : {
+      "comment" : "Menu command that moves focus to the second of two pages shown at once, so the address bar and Find follow it. Title Case."
     },
     "Show password" : {
 
@@ -5506,8 +5457,14 @@
     "Skip Setup" : {
       "comment" : "Secondary button on the onboarding screens; ends onboarding without granting anything. Title Case."
     },
+    "Skip the warning when a certificate isn’t trusted." : {
+      "comment" : "Caption for the “Allow untrusted certificates” switch in Advanced settings."
+    },
     "Sleep inactive tabs" : {
       "comment" : "Title of the switch in Settings > General that lets Linen release the pages of background tabs when the Mac runs short of memory, and the same row in Settings search. Off by default. Sentence case; “Sleep” is a verb the browser does to the tabs."
+    },
+    "Sleep inactive tabs is set to Never, so tabs stay loaded." : {
+      "comment" : "Caption on a website settings page. \"Sleep inactive tabs\" links to that setting; \"Never\" is its menu choice."
     },
     "Slower" : {
       "comment" : "Option in the Speed segmented control in Voice settings: 0.75 times normal reading speed."
@@ -5753,6 +5710,66 @@
     "Tab" : {
       "comment" : "Legend printed on a key cap in the shortcut recorder in Settings, where the user records the key that activates the assistant. Use the word your language's Apple keyboards print on that key; the cap is only a few characters wide. This one is the Tab key on the keyboard — not a browser tab."
     },
+    "tab.menu.close" : {
+      "comment" : "Item in the context menu of a tab row in the sidebar; it closes that tab. Verb, Title Case.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "tab.menu.mute" : {
+      "comment" : "Item in the context menu of a tab row in the sidebar; it silences that tab. Verb, Title Case.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mute"
+          }
+        }
+      }
+    },
+    "tab.menu.pin" : {
+      "comment" : "Item in the context menu of a tab row in the sidebar; it pins the page in that tab. Verb, Title Case.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Pin"
+          }
+        }
+      }
+    },
+    "tab.menu.unmute" : {
+      "comment" : "Item in the context menu of a muted tab row in the sidebar; it lets the sound back. Verb, Title Case.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Unmute"
+          }
+        }
+      }
+    },
+    "tab.menu.unpin" : {
+      "comment" : "Item in the context menu of a pinned tab row in the sidebar; it takes the pin off the tab. Verb, Title Case.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Unpin"
+          }
+        }
+      }
+    },
     "Tabs" : {
       "comment" : "Heading of the tab commands in the ⌘K command palette: new tab, close tab, reopen, pin. Title Case, plural noun."
     },
@@ -5767,6 +5784,9 @@
     },
     "Talk to apps outside the browser" : {
       "comment" : "One bullet in the list of what a browser extension will be able to do, shown in the install confirmation dialog. Apps means other applications on the Mac. It follows the line It will also be able to:, so it is a bare verb phrase and takes no final full stop."
+    },
+    "Talk with the assistant. OpenAI charges for each minute." : {
+      "comment" : "Settings, Voice: caption for the Voice conversation switch."
     },
     "Teal" : {
       "comment" : "Tooltip and accessibility label for one swatch in the colour row of a sidebar folder's context menu, the way the Finder labels its tag colours. A colour name on its own, Title Case; the swatch is 18 points across, so keep it to one word."
@@ -5894,6 +5914,15 @@
     },
     "The Keychain refused to store the key (error %d)." : {
       "comment" : "Error shown when the API key could not be saved. %d is the numeric error code macOS reported. Key means API key; Keychain is Apple’s password store — use Apple’s own name for it."
+    },
+    "The Linen window this connection used switched profiles. Reconnect the client." : {
+
+    },
+    "The Linen window this connection used was closed. Reconnect the client." : {
+
+    },
+    "The Linen window this connection uses is in private browsing. Leave private browsing, then retry." : {
+
     },
     "The list shows the known tracker domains this page refers to. A request that is stopped before it loads can be missing." : {
 
@@ -6031,6 +6060,9 @@
     },
     "Thinking…" : {
       "comment" : "Status line under the assistant’s reply while it waits for the model, before any action has started. Real ellipsis; unlike the row title with the same word, this one is a progress message."
+    },
+    "This address didn’t come from a search result or a link on a page. Allow it only if you gave it." : {
+
     },
     "This attachment couldn’t be read." : {
 
@@ -6175,6 +6207,9 @@
 
     },
     "This space has its own sign-ins and data." : {
+
+    },
+    "This tab is on %@." : {
 
     },
     "This website can open this app without asking." : {
@@ -6335,6 +6370,9 @@
     },
     "Unpin Tab" : {
       "comment" : "Command that takes the pin off a tab, which then drops out of the pinned rows. Four surfaces share it: the context menu of a pinned tab row, the minus button on that row, the toolbar button while the pinned page is on screen, and the search palette. Title Case."
+    },
+    "Unpinned tabs you haven’t used close. Find them with ⌘K." : {
+      "comment" : "Caption under “Archive tabs after” in General settings. ⌘K opens the command palette."
     },
     "Unread" : {
 
@@ -6510,6 +6548,9 @@
     "Video from a tab you leave moves into the sidebar player." : {
       "comment" : "Caption under the Show video in the player row on the Experiments settings page, and the caption of that same row in Settings search. The video only moves while the user is on a different tab, and turning this row on turns the Automatic Picture in Picture row off. “Picture in Picture” is the macOS name of the floating video window — use the system’s own wording. Two full sentences."
     },
+    "Video plays in a floating window when you leave its tab." : {
+      "comment" : "Caption under the Automatic Picture in Picture row on the General settings page, and the caption of that same row in Settings search. One full sentence."
+    },
     "Video plays without sound until you click." : {
       "comment" : "Caption for the middle choice of the Autoplay setting: pictures may start on their own but sound may not."
     },
@@ -6675,11 +6716,17 @@
     "What the assistant may do in the browser." : {
       "comment" : "Settings search result detail for the Tools page."
     },
+    "What the assistant remembers about you. It never saves page content, passwords, or payment details." : {
+      "comment" : "Settings, Assistant, Memory: page description."
+    },
     "What’s New" : {
 
     },
     "What’s on Hacker News?" : {
       "comment" : "Label on one of three example prompt chips on the start page; clicking it asks the assistant that question. “Hacker News” is the name of a website — keep it. Keep the curly apostrophe; the prompt actually sent to the model is separate and stays in English."
+    },
+    "When it’s hidden, point to the left edge to see your tabs." : {
+      "comment" : "Caption under the Show sidebar switch in Appearance settings, and its Settings search description."
     },
     "When Linen quits" : {
 
@@ -6779,6 +6826,9 @@
     },
     "Zoom" : {
       "comment" : "Standard macOS Window menu command that resizes the window — nothing to do with the page zoom controls elsewhere in the app. Use Apple’s own wording for the system Zoom command."
+    },
+    "Zoom for all websites. You can also zoom a single tab." : {
+
     },
     "Zoom In" : {
       "comment" : "Menu bar command under View, shortcuts ⌘+ and ⌘=, and the same command in the site controls menu; it makes the web page larger. Title Case, imperative verb."
